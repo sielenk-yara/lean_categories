@@ -4,38 +4,38 @@ import Primus.Limits.CoLim
 
 
 inductive PushoutOb: Type
-  | A₁: PushoutOb
-  | A₂: PushoutOb
-  | B: PushoutOb
+  | A: PushoutOb
+  | B₁: PushoutOb
+  | B₂: PushoutOb
 deriving DecidableEq, Inhabited
 
 inductive PushoutHom: PushoutOb -> PushoutOb -> Type
-  | idA₁: PushoutHom PushoutOb.A₁ PushoutOb.A₁
-  | idA₂: PushoutHom PushoutOb.A₂ PushoutOb.A₂
-  | idB: PushoutHom PushoutOb.B PushoutOb.B
-  | f₁: PushoutHom PushoutOb.B PushoutOb.A₁
-  | f₂: PushoutHom PushoutOb.B PushoutOb.A₂
+  | idA: PushoutHom PushoutOb.A PushoutOb.A
+  | idB₁: PushoutHom PushoutOb.B₁ PushoutOb.B₁
+  | idB₂: PushoutHom PushoutOb.B₂ PushoutOb.B₂
+  | f₁: PushoutHom PushoutOb.A PushoutOb.B₁
+  | f₂: PushoutHom PushoutOb.A PushoutOb.B₂
 deriving DecidableEq
 
-def pushoutId(A: PushoutOb): PushoutHom A A :=
-  match A with
-  | PushoutOb.A₁ => PushoutHom.idA₁
-  | PushoutOb.A₂ => PushoutHom.idA₂
-  | PushoutOb.B => PushoutHom.idB
+def pushoutId(X: PushoutOb): PushoutHom X X :=
+  match X with
+  | PushoutOb.A => PushoutHom.idA
+  | PushoutOb.B₁ => PushoutHom.idB₁
+  | PushoutOb.B₂ => PushoutHom.idB₂
 
 def pushoutComp{X Y Z: PushoutOb}(g: PushoutHom Y Z)(f: PushoutHom X Y): PushoutHom X Z :=
   match f, g with
-  | PushoutHom.idA₁, PushoutHom.idA₁ => PushoutHom.idA₁
-  | PushoutHom.f₁, PushoutHom.idA₁ => PushoutHom.f₁
-  | PushoutHom.f₂, PushoutHom.idA₂ => PushoutHom.f₂
-  | PushoutHom.idA₂, PushoutHom.idA₂ => PushoutHom.idA₂
-  | PushoutHom.idB, PushoutHom.f₁ => PushoutHom.f₁
-  | PushoutHom.idB, PushoutHom.f₂ => PushoutHom.f₂
-  | PushoutHom.idB, PushoutHom.idB => PushoutHom.idB
+  | PushoutHom.idB₁, PushoutHom.idB₁ => PushoutHom.idB₁
+  | PushoutHom.f₁, PushoutHom.idB₁ => PushoutHom.f₁
+  | PushoutHom.f₂, PushoutHom.idB₂ => PushoutHom.f₂
+  | PushoutHom.idB₂, PushoutHom.idB₂ => PushoutHom.idB₂
+  | PushoutHom.idA, PushoutHom.f₁ => PushoutHom.f₁
+  | PushoutHom.idA, PushoutHom.f₂ => PushoutHom.f₂
+  | PushoutHom.idA, PushoutHom.idA => PushoutHom.idA
 
-@[simp] theorem pushoutIdA₁: PushoutHom.idA₁ = pushoutId PushoutOb.A₁ := rfl
-@[simp] theorem pushoutIdA₂: PushoutHom.idA₂ = pushoutId PushoutOb.A₂ := rfl
-@[simp] theorem pushoutIdB: PushoutHom.idB = pushoutId PushoutOb.B := rfl
+@[simp] theorem pushoutIdA: PushoutHom.idA = pushoutId PushoutOb.A := rfl
+@[simp] theorem pushoutIdB₁: PushoutHom.idB₁ = pushoutId PushoutOb.B₁ := rfl
+@[simp] theorem pushoutIdB₂: PushoutHom.idB₂ = pushoutId PushoutOb.B₂ := rfl
 
 @[simp] theorem pushoutLeftId {X Y: PushoutOb}(f: PushoutHom X Y): pushoutComp (pushoutId Y) f = f := by
   cases f <;> rfl
@@ -55,16 +55,16 @@ def pushoutDiagram: Cat.{1, 1} := {
 }
 
 
-def pushoutFunctor{CC: Cat}{A₁ A₂ B: CC.Ob}
-    (f₁: CC.Hom B A₁)(f₂: CC.Hom B A₂): Fun pushoutDiagram CC := {
-  onOb A := match A with
-    | PushoutOb.A₁ => A₁
-    | PushoutOb.A₂ => A₂
-    | PushoutOb.B => B,
+def pushoutFunctor{CC: Cat}{A B₁ B₂: CC.Ob}
+    (f₁: CC.Hom A B₁)(f₂: CC.Hom A B₂): Fun pushoutDiagram CC := {
+  onOb X := match X with
+    | PushoutOb.A => A
+    | PushoutOb.B₁ => B₁
+    | PushoutOb.B₂ => B₂,
   onHom f := match f with
-    | PushoutHom.idA₁ => CC.id A₁
-    | PushoutHom.idA₂ => CC.id A₂
-    | PushoutHom.idB => CC.id B
+    | PushoutHom.idA => CC.id A
+    | PushoutHom.idB₁ => CC.id B₁
+    | PushoutHom.idB₂ => CC.id B₂
     | PushoutHom.f₁ => f₁
     | PushoutHom.f₂ => f₂
   preserves_id{X} := by
@@ -73,6 +73,6 @@ def pushoutFunctor{CC: Cat}{A₁ A₂ B: CC.Ob}
     cases g <;> cases f <;> simp <;> rfl
 }
 
-def Pushout{CC: Cat}{A₁ A₂ B: CC.Ob}
-    (f₁: CC.Hom B A₁)(f₂: CC.Hom B A₂) :=
+def Pushout{CC: Cat}{A B₁ B₂: CC.Ob}
+    (f₁: CC.Hom A B₁)(f₂: CC.Hom A B₂) :=
   CoLim (pushoutFunctor f₁ f₂)
