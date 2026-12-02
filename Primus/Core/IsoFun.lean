@@ -87,7 +87,7 @@ def equivalence_terminal {CC DD}:
   := by
     intro ⟨F, G, H1, H2⟩ T
 
-    have HG{X Y: DD.Ob}(g₁ g₂: DD.Hom X Y): G.onHom g₁ = G.onHom g₂ -> g₁ = g₂ := by
+    have HG{X Y: DD.Ob}{g₁ g₂: DD.Hom X Y}: G.onHom g₁ = G.onHom g₂ -> g₁ = g₂ := by
       intro H
       let i₁ := fun_eq_as_iso H2 X
       let i₂ := fun_eq_as_iso H2 Y
@@ -98,7 +98,7 @@ def equivalence_terminal {CC DD}:
     refine ⟨
         F T.T,
         λ D => F.onHom (T.u (G D)) ≪ (fun_eq_as_iso H2 D).g,
-        λ D g => HG _ _ ?_
+        λ D g => HG ?_
       ⟩
     apply (fun_eq_as_iso H1 T).is_mono
     apply T.hom_ext
