@@ -117,6 +117,25 @@ theorem Cat.Iso.ext{CC: Cat}{A B: CC.Ob}{i₁ i₂: CC.Iso A B}:
   . rw [←CC.left_id g₁, ←Hfg₂, ←H1, ←CC.assoc, Hgf₁, CC.right_id]
 
 
+def InitialObject.iso{CC: Cat}(A B: InitialObject CC):
+  CC.Iso A B
+:= {
+  f := A.u B
+  g := B.u A
+  gf_is_id := A.hom_ext _ _
+  fg_is_id := B.hom_ext _ _
+}
+
+def TerminalObject.iso{CC: Cat}(A B: TerminalObject CC):
+  CC.Iso A B
+:= {
+  f := B.u A
+  g := A.u B
+  gf_is_id := A.hom_ext _ _
+  fg_is_id := B.hom_ext _ _
+}
+
+
 @[reducible] def isomorphic{CC: Cat}(A B: CC.Ob): Prop :=
   ∃(f: CC.Hom A B)(g: CC.Hom B A), f ≫ g = CC.id A ∧ g ≫ f = CC.id B
 
