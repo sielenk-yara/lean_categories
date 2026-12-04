@@ -4,12 +4,14 @@ import Primus.Core.Functor
 
 variable {JJ CC: Cat}
 
+abbrev IsCone(F: Fun JJ CC){N}(π: ∀J, CC.Hom N (F J)): Prop :=
+  ∀{J₁ J₂}(f: JJ.Hom J₁ J₂), F.onHom f ≪ π J₁ = π J₂
 
 @[ext]
 structure ConeOb(F: Fun JJ CC): Sort _ where
   N: CC.Ob
   π J : CC.Hom N (F J)
-  comm{J₁ J₂}: ∀(f: JJ.Hom J₁ J₂), F.onHom f ≪ π J₁ = π J₂
+  comm: IsCone F π
 
 attribute [simp] ConeOb.comm
 
