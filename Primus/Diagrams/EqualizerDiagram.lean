@@ -143,23 +143,15 @@ theorem Equalizer.eq_is_mono{CC: Cat}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}(E: Equa
   mono E.eq
 := by
   intro O u₁ u₂ Hu
-  let X: ConeOb (equalizerFunctor f₁ f₂) := {
-    N := O
-    π J := E.T.π J ≪ u₁
-    comm f := by rw [CC.assoc, E.T.comm f]
-  }
-  let g₁: ConeHom X E.T := ⟨u₁, λ _ => rfl⟩
-  let g₂: ConeHom X E.T := ⟨u₂, λ J => by
-    cases J
-    case A =>
-      exact Hu.symm
-    case B =>
-      show E.T.π equalizerDiagram.B ≪ u₂ = E.T.π equalizerDiagram.B ≪ u₁
-      rw [←E.T.comm EqualizerHom.f₁, ←CC.assoc, ←CC.assoc]
-      show _ ≪ (E.eq ≪ u₂) = _ ≪ (E.eq ≪ u₁)
-      rw [Hu]
-    ⟩
-  exact congrArg ConeHom.h (E.hom_ext g₁ g₂)
+  ext J
+  cases J
+  case A =>
+    apply Hu
+  case B =>
+    show E.T.π equalizerDiagram.B ≪ u₁ = E.T.π equalizerDiagram.B ≪ u₂
+    rw [←E.T.comm EqualizerHom.f₁, ←CC.assoc, ←CC.assoc]
+    show _ ≪ (E.eq ≪ _) = _ ≪ (E.eq ≪ _)
+    rw [Hu]
 
 
 def CoEqualizer.{m, n}{CC: Cat.{m, n}}{A B: CC.Ob}
@@ -234,20 +226,12 @@ theorem CoEqualizer.q_is_epi{CC: Cat}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}(E: CoEq
   epi E.q
 := by
   intro O u₁ u₂ Hu
-  let X: CoConeOb (equalizerFunctor f₁ f₂) := {
-    N := O
-    π J := u₁ ≪ E.I.π J
-    comm f := by rw [←CC.assoc, E.I.comm f]
-  }
-  let g₁: CoConeHom E.I X := ⟨u₁, λ _ => rfl⟩
-  let g₂: CoConeHom E.I X := ⟨u₂, λ J => by
-    cases J
-    case A =>
-      show u₂ ≪ E.I.π equalizerDiagram.A = u₁ ≪ E.I.π equalizerDiagram.A
-      rw [←E.I.comm EqualizerHom.f₁, CC.assoc, CC.assoc]
-      show _ ≪ E.q ≪ f₁ = _ ≪ E.q ≪ f₁
-      rw [Hu]
-    case B =>
-      exact Hu.symm
-    ⟩
-  exact congrArg CoConeHom.h (E.hom_ext g₁ g₂)
+  ext J
+  cases J
+  case A =>
+    show u₁ ≪ E.I.π equalizerDiagram.A = u₂ ≪ E.I.π equalizerDiagram.A
+    rw [←E.I.comm EqualizerHom.f₁, CC.assoc, CC.assoc]
+    show _ ≪ E.q ≪ _ = _ ≪ E.q ≪ _
+    rw [Hu]
+  case B =>
+    exact Hu
