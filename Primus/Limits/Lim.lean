@@ -36,3 +36,13 @@ def Lim.lift{JJ CC}{F: Fun JJ CC}(L: Lim F){N'}(π': ∀ J, CC.Hom N' (F J))(H: 
   let f₂: FF.Hom A L.T := ⟨h₂, λ J => (H J).symm⟩
 
   exact congrArg ConeHom.h (TerminalObject.hom_ext L f₁ f₂)
+
+theorem Lim.lift_unique{JJ CC}{F: Fun JJ CC}(L: Lim F){N'}(π': ∀ J, CC.Hom N' (F J))(H: IsCone F π'){h: CC.Hom N' L.T.N}:
+  (∀ J, L.T.π J ≪ h = π' J) ↔ h = L.lift π' H
+:= by
+  constructor
+  · intro H2
+    apply L.hom_ext
+    intro J
+    rw [H2 J, L.fac]
+  · exact λ H2 J => H2 ▸ L.fac π' H J

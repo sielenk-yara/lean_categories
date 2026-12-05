@@ -36,3 +36,13 @@ def CoLim.lift{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, CC.Hom (F J) N')
   let f₂: FF.Hom L.I A := ⟨h₂, λ J => (H J).symm⟩
 
   exact congrArg CoConeHom.h (InitialObject.hom_ext L f₁ f₂)
+
+theorem CoLim.lift_unique{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, CC.Hom (F J) N')(H: IsCoCone F π'){h: CC.Hom L.I.N N'}:
+  (∀ J, h ≪ L.I.π J = π' J) ↔ h = L.lift π' H
+:= by
+  constructor
+  · intro H2
+    apply L.hom_ext
+    intro J
+    rw [H2 J, L.fac]
+  · exact λ H2 J => H2 ▸ L.fac π' H J
