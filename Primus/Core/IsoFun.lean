@@ -80,25 +80,3 @@ def Cat.core.opIso(CC: Cat): IsoFun (op CC.core) CC.core :=
     rfl,
     rfl
   ⟩
-
-
-def equivalence_terminal {CC DD}:
-    IsoFun CC DD -> TerminalObject CC -> TerminalObject DD
-  := by
-    intro ⟨F, G, H1, H2⟩ T
-
-    have HG{X Y: DD.Ob}{g₁ g₂: DD.Hom X Y}: G.onHom g₁ = G.onHom g₂ -> g₁ = g₂ := by
-      intro H
-      let i₁ := fun_eq_as_iso H2 X
-      let i₂ := fun_eq_as_iso H2 Y
-      apply i₂.inverse.is_mono
-      apply i₁.is_epi
-      exact (Fun.congr_hom H2 g₁).symm.trans ((congrArg F.onHom H).trans (Fun.congr_hom H2 g₂))
-
-    refine ⟨
-        F T.T,
-        λ D => F.onHom (T.u (G D)) ≪ (fun_eq_as_iso H2 D).g,
-        λ D g => HG ?_
-      ⟩
-    apply (fun_eq_as_iso H1 T).is_mono
-    apply T.hom_ext

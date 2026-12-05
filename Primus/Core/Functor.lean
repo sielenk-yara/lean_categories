@@ -84,7 +84,23 @@ section FunctorProperties
   def equivalence: Prop :=
     fullyFaithful F ∧ essentiallySurjective F
 
+  structure Full where
+    preimage{A B}: DD.Hom (F A) (F B) → CC.Hom A B
+    map_preimage{A B}(g: DD.Hom (F A) (F B)): F.onHom (preimage g) = g
+
+  structure EssSurj where
+    pre: DD.Ob → CC.Ob
+    iso D: DD.Iso (F (pre D)) D
+
+  structure Equiv where
+    full    : Full F
+    faithful: faithful F
+    essSurj : EssSurj F
 end FunctorProperties
+
+structure Equivalent(CC DD: Cat) where
+  E: Fun CC DD
+  is_equivalence: Equiv E
 
 
 def Fun.id.{m, n}(AA: Cat.{m, n}): Fun.{m, n, m, n} AA AA := {
@@ -226,3 +242,19 @@ theorem Fun.core_inclusion_naturality{CC DD: Cat}(F: Fun CC DD):
   DD.core_inclusion.compose F.core = F.compose CC.core_inclusion
 := by
   ext A B i <;> rfl
+
+def equivalence_terminal{CC DD}:
+    Equivalent CC DD -> TerminalObject CC -> TerminalObject DD
+:= by
+  intro ⟨F, ⟨⟨preHom, H1⟩, _, ⟨onOb, iso⟩⟩⟩ T
+
+  refine ⟨
+      F T.T,
+      λ D => F.onHom (T.u (onOb D)) ≪ (iso D).g,
+      λ D g => ?_
+    ⟩
+  rw [←DD.right_id g, ←(iso D).fg_is_id, DD.assoc g _ _]
+  congr
+  rw [←H1 (g ≪ (iso D).f)]
+  congr
+  exact T.unique (onOb D) (preHom (g ≪ (iso D).f))
