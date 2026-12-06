@@ -11,20 +11,14 @@ structure IsoFun(CC DD: Cat): Sort _ where
   GF_is_id : G.compose F = Fun.id CC
   FG_is_id : F.compose G = Fun.id DD
 
-def IsoFun.inverse{CC DD: Cat}:
-  IsoFun CC DD → IsoFun DD CC
-:= by
-  intro ⟨F, G, H1, H2⟩
-  exact ⟨G, F, H2, H1⟩
+def IsoFun.inverse{CC DD: Cat}(I: IsoFun CC DD): IsoFun DD CC :=
+  ⟨I.G, I.F, I.FG_is_id, I.GF_is_id⟩
 
-def IsoFun.ofIso{CC DD}: categoryCat.Iso CC DD → IsoFun CC DD := by
-  intro ⟨F, G, H1, H2⟩
-  exact ⟨F, G, H1, H2⟩
+def IsoFun.ofIso{CC DD}(i: categoryCat.Iso CC DD): IsoFun CC DD :=
+  ⟨i.f, i.g, i.gf_is_id, i.fg_is_id⟩
 
-def IsoFun.toIso{CC DD}: IsoFun CC DD → categoryCat.Iso CC DD := by
-  intro ⟨F, G, H1, H2⟩
-  exact ⟨F, G, H1, H2⟩
-
+def IsoFun.toIso{CC DD}(I: IsoFun CC DD): categoryCat.Iso CC DD :=
+  ⟨I.F, ⟨I.G, I.GF_is_id, I.FG_is_id⟩⟩
 
 def IsoFun.refl(CC: Cat): IsoFun CC CC :=
   ⟨Fun.id CC, Fun.id CC, rfl, rfl⟩
