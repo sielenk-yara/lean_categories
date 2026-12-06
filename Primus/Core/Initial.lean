@@ -43,8 +43,7 @@ theorem Cat.InitialOb.ext{CC: Cat}{A B: CC.InitialOb}:
   intro H
   constructor
   . assumption
-  . subst H
-    apply Subsingleton.helim rfl
+  . exact Subsingleton.helim (congrArg IsInitial H) Ha Hb
 
 def Cat.InitialOb.iso{CC: Cat}(A B: CC.InitialOb):
   A.I ≅ B.I

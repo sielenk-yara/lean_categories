@@ -37,14 +37,13 @@ theorem Cat.TerminalOb.hom_ext{CC: Cat}(T: CC.TerminalOb){X: CC.Ob}
 theorem Cat.TerminalOb.ext{CC: Cat}{A B: CC.TerminalOb}:
   A.T = B.T → A = B
 := by
-  let ⟨T, ha, Ha⟩ := A
-  let ⟨T', hb, Hb⟩ := B
+  let ⟨T, Ha⟩ := A
+  let ⟨T', Hb⟩ := B
   simp only [mk.injEq]
   intro H
   constructor
   · assumption
-  · subst H
-    apply Subsingleton.helim rfl
+  · exact Subsingleton.helim (congrArg IsTerminal H) Ha Hb
 
 def Cat.TerminalOb.iso{CC: Cat}(A B: CC.TerminalOb):
   A.T ≅ B.T

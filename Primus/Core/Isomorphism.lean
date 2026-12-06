@@ -51,14 +51,13 @@ def Cat.Iso.compose{CC: Cat}{A B C: CC.Ob}:
 theorem Cat.Iso.ext{CC: Cat}{A B: CC.Ob}{i₁ i₂: A ≅ B}:
   i₁.f = i₂.f → i₁ = i₂
 := by
-  let ⟨f₁, ⟨g₁, Hfg₁, Hgf₁⟩⟩ := i₁
-  let ⟨f₂, ⟨g₂, Hfg₂, Hgf₂⟩⟩ := i₂
+  let ⟨f₁, H₁⟩ := i₁
+  let ⟨f₂, H₂⟩ := i₂
   simp only [mk.injEq]
   intro H1
   and_intros
   · assumption
-  · subst H1
-    apply Subsingleton.helim rfl
+  · exact Subsingleton.helim (congrArg IsIso H1) H₁ H₂
 
 theorem Cat.Iso.is_mono{CC: Cat}{A B: CC.Ob}(i: A ≅ B):
   IsMono i.f
