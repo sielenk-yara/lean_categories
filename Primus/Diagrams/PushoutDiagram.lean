@@ -9,7 +9,7 @@ inductive PushoutOb: Type
   | B₂: PushoutOb
 deriving DecidableEq, Inhabited
 
-inductive PushoutHom: PushoutOb -> PushoutOb -> Type
+inductive PushoutHom: PushoutOb → PushoutOb → Type
   | idA: PushoutHom PushoutOb.A PushoutOb.A
   | idB₁: PushoutHom PushoutOb.B₁ PushoutOb.B₁
   | idB₂: PushoutHom PushoutOb.B₂ PushoutOb.B₂

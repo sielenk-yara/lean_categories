@@ -3,7 +3,7 @@ import Primus.Core.Functor
 
 @[ext]
 structure NaturalTransformation{CC DD: Cat}(F G: Fun CC DD): Sort _ where
-  η: (A: CC.Ob) -> (F A ⟶ G A)
+  η: (A: CC.Ob) → (F A ⟶ G A)
   naturality{A B}(f: A ⟶ B): η B ≪ F.onHom f = G.onHom f ≪ η A
 
 instance {CC DD: Cat} {F G: Fun CC DD} :
@@ -13,7 +13,7 @@ instance {CC DD: Cat} {F G: Fun CC DD} :
 
 @[ext]
 structure NaturalIso{CC DD: Cat}(F G: Fun CC DD): Sort _ where
-  η: (A: CC.Ob) -> F A ≅ G A
+  η: (A: CC.Ob) → F A ≅ G A
   naturality{A B}(f: A ⟶ B): (η B).f ≪ F.onHom f = G.onHom f ≪ (η A).f
 
 instance {CC DD: Cat}{F G: Fun CC DD} :
@@ -21,7 +21,7 @@ instance {CC DD: Cat}{F G: Fun CC DD} :
   coe α := α.η
 
 def NaturalIso.inverse{CC DD: Cat}{F G: Fun CC DD}:
-  NaturalIso F G -> NaturalIso G F
+  NaturalIso F G → NaturalIso G F
 := by
   intro nt
   refine ⟨λ A => (nt.η A).inverse, ?_⟩
@@ -39,7 +39,7 @@ def NaturalIso.inverse{CC DD: Cat}{F G: Fun CC DD}:
 
 
 def NaturalIso.toNaturalTransformation{CC DD: Cat}{F G: Fun CC DD}:
-  NaturalIso F G -> NaturalTransformation F G
+  NaturalIso F G → NaturalTransformation F G
 :=
   λ nt => ⟨λ A => (nt.η A).f, nt.naturality⟩
 
@@ -53,7 +53,7 @@ def NaturalTransformation.id{CC DD: Cat}(F: Fun CC DD):
 }
 
 def NaturalTransformation.compose{CC DD: Cat}{F G H: Fun CC DD}:
-  NaturalTransformation G H -> NaturalTransformation F G -> NaturalTransformation F H
+  NaturalTransformation G H → NaturalTransformation F G → NaturalTransformation F H
 :=
   λ ntG ntF => {
     η A := ntG A ≪ ntF A,
@@ -114,7 +114,7 @@ theorem NaturalIso.ofIso_toIso{CC DD: Cat}{F G: Fun CC DD}(n: NaturalIso F G):
 
 
 def NaturalIso.trans{CC DD: Cat}{F G H: Fun CC DD}:
-  NaturalIso F G -> NaturalIso G H -> NaturalIso F H
+  NaturalIso F G → NaturalIso G H → NaturalIso F H
 :=
   λ n m => NaturalIso.ofIso (n.toIso.trans m.toIso)
 

@@ -7,8 +7,8 @@ import Primus.Diagrams.One
 
 
 structure Fun(CC DD: Cat): Sort _ where
-  onOb: CC.Ob -> DD.Ob
-  onHom{A B: CC.Ob}: (A ⟶ B) -> (onOb A ⟶ onOb B)
+  onOb: CC.Ob → DD.Ob
+  onHom{A B: CC.Ob}: (A ⟶ B) → (onOb A ⟶ onOb B)
   preserves_id{A: CC.Ob}: onHom (A:=A) 𝟙 = 𝟙
   preserves_compose{A B C: CC.Ob}{g: B ⟶ C}{f: A ⟶ B}:
          onHom (g ≪ f) = onHom g ≪ onHom f
@@ -34,7 +34,7 @@ theorem Fun.ext{CC DD: Cat}{F G: Fun CC DD}
   apply eq_of_heq (h_hom f)
 
 def Fun.onIso{CC DD: Cat}(F: Fun CC DD){A B: CC.Ob}:
-  CC.Iso A B -> DD.Iso (F.onOb A) (F.onOb B)
+  CC.Iso A B → DD.Iso (F.onOb A) (F.onOb B)
 := by
   intro ⟨f, g, H1, H2⟩
   refine ⟨F.onHom f, F.onHom g, ?H1, ?H2⟩
@@ -206,7 +206,7 @@ theorem full_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
 
 
 def equivalence_terminal{CC DD}:
-    Equivalent CC DD -> CC.TerminalOb -> DD.TerminalOb
+    Equivalent CC DD → CC.TerminalOb → DD.TerminalOb
 := by
   intro ⟨F, ⟨⟨preHom, H1⟩, _, ⟨onOb, iso⟩⟩⟩ T
 

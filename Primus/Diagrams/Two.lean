@@ -6,7 +6,7 @@ inductive TwoOb.{m}: Type m
   | ob2: TwoOb
 deriving DecidableEq, Inhabited
 
-inductive TwoHom.{m, n}: TwoOb.{m} -> TwoOb.{m} -> Type n
+inductive TwoHom.{m, n}: TwoOb.{m} → TwoOb.{m} → Type n
   | id1: TwoHom TwoOb.ob1 TwoOb.ob1
   | id2: TwoHom TwoOb.ob2 TwoOb.ob2
   | f12: TwoHom TwoOb.ob1 TwoOb.ob2

@@ -8,7 +8,7 @@ inductive FourOb.{m}: Type m
   | ob4: FourOb
 deriving DecidableEq, Inhabited
 
-inductive FourHom.{m, n}: FourOb.{m} -> FourOb.{m} -> Type n
+inductive FourHom.{m, n}: FourOb.{m} → FourOb.{m} → Type n
   | id1: FourHom FourOb.ob1 FourOb.ob1
   | f12: FourHom FourOb.ob1 FourOb.ob2
   | f13: FourHom FourOb.ob1 FourOb.ob3

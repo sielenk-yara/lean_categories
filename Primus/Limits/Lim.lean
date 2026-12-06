@@ -7,7 +7,7 @@ abbrev Lim{JJ CC: Cat}(F: Fun JJ CC) :=
 
 def Lim.mk{JJ CC: Cat}(F: Fun JJ CC)
   N π (H1: IsCone F (N:=N) π)
-  (u:  ∀{N'} π',    IsCone F (N:=N') π'  -> (N' ⟶ N))
+  (u:  ∀{N'} π',    IsCone F (N:=N') π'  → (N' ⟶ N))
   (H2: ∀{N'} π' (H: IsCone F (N:=N') π') h, (∀ J, π J ≪ h = π' J) ↔ h = u π' H):
   Lim F
 := {

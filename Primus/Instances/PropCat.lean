@@ -8,7 +8,7 @@ import Primus.Diagrams.EqualizerDiagram
 
 def propCat: Cat.{1, 0} := {
   Ob := Prop,
-  Hom A B :=  A -> B,
+  Hom A B :=  A → B,
   id _ x := x,
   compose g f x := g (f x)
   left_id _ := rfl

@@ -7,7 +7,7 @@ inductive ThreeOb.{m}: Type m
   | ob3: ThreeOb
 deriving DecidableEq, Inhabited
 
-inductive ThreeHom.{m, n}: ThreeOb.{m} -> ThreeOb.{m} -> Type n
+inductive ThreeHom.{m, n}: ThreeOb.{m} → ThreeOb.{m} → Type n
   | id1: ThreeHom ThreeOb.ob1 ThreeOb.ob1
   | id2: ThreeHom ThreeOb.ob2 ThreeOb.ob2
   | id3: ThreeHom ThreeOb.ob3 ThreeOb.ob3

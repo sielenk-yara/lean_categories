@@ -9,7 +9,7 @@ inductive PullbackOb: Type
   | B: PullbackOb
 deriving DecidableEq, Inhabited
 
-inductive PullbackHom: PullbackOb -> PullbackOb -> Type
+inductive PullbackHom: PullbackOb → PullbackOb → Type
   | idA₁: PullbackHom PullbackOb.A₁ PullbackOb.A₁
   | idA₂: PullbackHom PullbackOb.A₂ PullbackOb.A₂
   | idB: PullbackHom PullbackOb.B PullbackOb.B

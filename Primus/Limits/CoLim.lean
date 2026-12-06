@@ -7,7 +7,7 @@ abbrev CoLim{JJ CC: Cat}(F: Fun JJ CC) :=
 
 def CoLim.mk{JJ CC: Cat}(F: Fun JJ CC)
   N π (H1: IsCoCone F (N:=N) π)
-  (u:  ∀{N'} π',    IsCoCone F (N:=N') π'  -> (N ⟶ N'))
+  (u:  ∀{N'} π',    IsCoCone F (N:=N') π'  → (N ⟶ N'))
   (H2: ∀{N'} π' (H: IsCoCone F (N:=N') π') h, (∀ J, h ≪ π J = π' J) ↔ h = u π' H):
   CoLim F
 := {

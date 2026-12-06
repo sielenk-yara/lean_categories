@@ -12,16 +12,16 @@ structure IsoFun(CC DD: Cat): Sort _ where
   FG_is_id : F.compose G = Fun.id DD
 
 def IsoFun.inverse{CC DD: Cat}:
-  IsoFun CC DD -> IsoFun DD CC
+  IsoFun CC DD → IsoFun DD CC
 := by
   intro ⟨F, G, H1, H2⟩
   exact ⟨G, F, H2, H1⟩
 
-def IsoFun.ofIso{CC DD}: categoryCat.Iso CC DD -> IsoFun CC DD := by
+def IsoFun.ofIso{CC DD}: categoryCat.Iso CC DD → IsoFun CC DD := by
   intro ⟨F, G, H1, H2⟩
   exact ⟨F, G, H1, H2⟩
 
-def IsoFun.toIso{CC DD}: IsoFun CC DD -> categoryCat.Iso CC DD := by
+def IsoFun.toIso{CC DD}: IsoFun CC DD → categoryCat.Iso CC DD := by
   intro ⟨F, G, H1, H2⟩
   exact ⟨F, G, H1, H2⟩
 
@@ -44,7 +44,7 @@ instance{CC DD}: Coe (IsoFun CC DD) (Fun CC DD) where
 
 @[ext]
 theorem IsoFun.ext{CC DD: Cat}{I₁ I₂: IsoFun CC DD}:
-  I₁.F = I₂.F -> I₁ = I₂
+  I₁.F = I₂.F → I₁ = I₂
 := by
   let ⟨F₁, G₁, HFG₁, HGF₁⟩ := I₁
   let ⟨F₂, G₂, HFG₂, HGF₂⟩ := I₂

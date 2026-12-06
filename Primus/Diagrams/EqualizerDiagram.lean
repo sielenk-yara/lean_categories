@@ -9,7 +9,7 @@ inductive EqualizerOb: Type
   | B: EqualizerOb
 deriving DecidableEq, Inhabited
 
-inductive EqualizerHom: EqualizerOb -> EqualizerOb -> Type
+inductive EqualizerHom: EqualizerOb → EqualizerOb → Type
   | idA: EqualizerHom EqualizerOb.A EqualizerOb.A
   | idB: EqualizerHom EqualizerOb.B EqualizerOb.B
   | f₁: EqualizerHom EqualizerOb.A EqualizerOb.B
@@ -81,7 +81,7 @@ def Equalizer.mk{CC: Cat}{A B: CC.Ob}(f₁ f₂: A ⟶ B)
   E
   (eq: E ⟶ A)
   (H1: f₁ ≪ eq = f₂ ≪ eq)
-  (H2: ∀{O}(m: O ⟶ A), f₁ ≪ m = f₂ ≪ m -> { u // eq ≪ u = m })
+  (H2: ∀{O}(m: O ⟶ A), f₁ ≪ m = f₂ ≪ m → { u // eq ≪ u = m })
   (H3: IsMono eq):
   Equalizer f₁ f₂
 := by
@@ -161,7 +161,7 @@ def CoEqualizer.mk{CC: Cat}{A B: CC.Ob}(f₁ f₂: A ⟶ B)
   Q
   (q: B ⟶ Q)
   (H1: q ≪ f₁ = q ≪ f₂)
-  (H2: ∀{O}(m: B ⟶ O), m ≪ f₁ = m ≪ f₂ -> { u // u ≪ q = m })
+  (H2: ∀{O}(m: B ⟶ O), m ≪ f₁ = m ≪ f₂ → { u // u ≪ q = m })
   (H3: IsEpi q):
   CoEqualizer f₁ f₂
 := by
