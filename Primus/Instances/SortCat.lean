@@ -17,15 +17,19 @@ def sortCat.{m}: Cat.{m+1, m} := {
 }
 
 def sortCat.initial: InitialObject sortCat := {
-  I := PEmpty
-  u _ := PEmpty.elim
-  unique _ _ := funext (nomatch ·)
+  I         := PEmpty
+  isInitial := {
+    u _        := PEmpty.elim
+    unique _ _ := funext (nomatch ·)
+  }
 }
 
 def sortCat.terminal: TerminalObject sortCat := {
   T := PUnit
-  u _ := λ _ => PUnit.unit
-  unique _ g := funext (match g · with | _ => rfl)
+  isTerminal := {
+    u _ := λ _ => PUnit.unit
+    unique _ g := funext (match g · with | _ => rfl)
+  }
 }
 
 def sortCat.obToHom{A: sortCat.Ob}(x: A):
@@ -182,21 +186,23 @@ by
         | PullbackHom.f₁ => rfl
         | PullbackHom.f₂ => funext (Eq.symm ·.property)
     }
-    u X := {
-      h x := ⟨
-        ⟨X.π PullbackOb.A₁ x, X.π PullbackOb.A₂ x⟩,
-        Eq.trans
-          (congrArg (· x) (X.comm PullbackHom.f₁))
-          (Eq.symm
-            (congrArg (· x) (X.comm PullbackHom.f₂))
-          )
-      ⟩
-      fac J := match J with
-        | PullbackOb.A₁ => rfl
-        | PullbackOb.A₂ => rfl
-        | PullbackOb.B => X.comm PullbackHom.f₁
+    isTerminal := {
+      u X := {
+        h x := ⟨
+          ⟨X.π PullbackOb.A₁ x, X.π PullbackOb.A₂ x⟩,
+          Eq.trans
+            (congrArg (· x) (X.comm PullbackHom.f₁))
+            (Eq.symm
+              (congrArg (· x) (X.comm PullbackHom.f₂))
+            )
+        ⟩
+        fac J := match J with
+          | PullbackOb.A₁ => rfl
+          | PullbackOb.A₂ => rfl
+          | PullbackOb.B => X.comm PullbackHom.f₁
+      }
+      unique X g := ?unique
     }
-    unique X g := ?unique
   }
   · case unique =>
     apply ConeHom.ext
@@ -217,21 +223,23 @@ def sortCat.lim{JJ: Cat}(F: Fun JJ sortCat): Lim F :=
         funext X
         exact X.property f
     }
-    u X := {
-      h x := ⟨
-        (X.π · x),
-        by
-          intro J₁ J₂ f
-          simp
-          rw [←X.comm f]
-          rfl
-      ⟩
-      fac J := rfl
+    isTerminal := {
+      u X := {
+        h x := ⟨
+          (X.π · x),
+          by
+            intro J₁ J₂ f
+            simp
+            rw [←X.comm f]
+            rfl
+        ⟩
+        fac J := rfl
+      }
+      unique X := by
+        intro ⟨h', fac'⟩
+        congr
+        funext x
+        ext J
+        simp [←fac' J, sortCat]
     }
-    unique X := by
-      intro ⟨h', fac'⟩
-      congr
-      funext x
-      ext J
-      simp [←fac' J, sortCat]
   }

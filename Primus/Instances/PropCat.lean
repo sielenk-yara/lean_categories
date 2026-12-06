@@ -18,16 +18,20 @@ def propCat: Cat.{1, 0} := {
 
 def propCat.initial: InitialObject propCat := {
   I := False
-  u X := False.elim
-  unique X g := by
-    funext x
-    exact x.elim
+  isInitial := {
+    u X := False.elim
+    unique X g := by
+      funext x
+      exact x.elim
+  }
 }
 
 def propCat.terminal: TerminalObject propCat := {
   T := True
-  u _ _ := True.intro
-  unique _ _ := rfl
+  isTerminal := {
+    u _ _ := True.intro
+    unique _ _ := rfl
+  }
 }
 
 theorem propCat.is_mono{A B: propCat.Ob}(f: propCat.Hom A B): mono f :=
@@ -45,11 +49,13 @@ def propCat.lim{JJ: Cat}(F: Fun JJ propCat): Lim F := {
     π J H := H J
     comm _ := rfl
   }
-  u X := {
-    h n J := X.π J n
-    fac _ := rfl
+  isTerminal := {
+    u X := {
+      h n J := X.π J n
+      fac _ := rfl
+    }
+    unique _ _ := rfl
   }
-  unique _ _ := rfl
 }
 
 def propCat.coLim{JJ: Cat}(F: Fun JJ propCat): CoLim F := {
@@ -58,9 +64,11 @@ def propCat.coLim{JJ: Cat}(F: Fun JJ propCat): CoLim F := {
     π J H := ⟨J, H⟩
     comm _ := rfl
   }
-  u X := {
-    h := λ ⟨J, n⟩ ↦ X.π J n
-    fac _ := rfl
+  isInitial := {
+    u X := {
+      h := λ ⟨J, n⟩ ↦ X.π J n
+      fac _ := rfl
+    }
+    unique _ _ := rfl
   }
-  unique _ _ := rfl
 }

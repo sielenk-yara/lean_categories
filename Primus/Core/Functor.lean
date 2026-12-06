@@ -165,28 +165,32 @@ def categoryCat.{m, n} : Cat.{(max m n) + 1, max 1 (max m n)} := {
 
 def categoryCat.terminal: TerminalObject categoryCat := {
   T := one
-  u X := {
-    onOb A := PUnit.unit
-    onHom f := PUnit.unit
-    preserves_id := rfl
-    preserves_compose := rfl
+  isTerminal := {
+    u X := {
+      onOb A := PUnit.unit
+      onHom f := PUnit.unit
+      preserves_id := rfl
+      preserves_compose := rfl
+    }
+    unique {CC} F := by
+      congr
   }
-  unique {CC} F := by
-    congr
 }
 
 def categoryCat.initial: InitialObject categoryCat := {
   I := zero
-  u X := {
-    onOb A := A.elim
-    onHom f := f.elim
-    preserves_id {A} := A.elim
-    preserves_compose {A} := A.elim
+  isInitial := {
+    u X := {
+      onOb A := A.elim
+      onHom f := f.elim
+      preserves_id {A} := A.elim
+      preserves_compose {A} := A.elim
+    }
+    unique{CC} F := by
+      apply Fun.ext
+      intro A; exact A.elim
+      intro A; exact A.elim
   }
-  unique{CC} F := by
-    apply Fun.ext
-    intro A; exact A.elim
-    intro A; exact A.elim
 }
 
 
@@ -253,8 +257,14 @@ def equivalence_terminal{CC DD}:
       λ D => F.onHom (T.u (onOb D)) ≪ (iso D).g,
       λ D g => ?_
     ⟩
-  rw [←DD.right_id g, ←(iso D).fg_is_id, DD.assoc g _ _]
-  congr
-  rw [←H1 (g ≪ (iso D).f)]
-  congr
-  exact T.unique (onOb D) (preHom (g ≪ (iso D).f))
+  calc g
+    _ = g ≪ DD.id D
+      := (DD.right_id g).symm
+    _ = g ≪ ((iso D).f ≪ (iso D).g)
+      := by rw [(iso D).fg_is_id]
+    _ = (g ≪ (iso D).f) ≪ (iso D).g
+      := DD.assoc _ _ _
+    _ = F.onHom (preHom (g ≪ (iso D).f)) ≪ (iso D).g
+      := by rw [H1]
+    _ = F.onHom (T.u (onOb D)) ≪ (iso D).g
+      := by rw [T.unique (onOb D) (preHom _)]

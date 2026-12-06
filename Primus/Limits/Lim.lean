@@ -12,8 +12,10 @@ def Lim.mk{JJ CC: Cat}(F: Fun JJ CC)
   Lim F
 := {
   T          := ⟨N, π, H1⟩
-  u X        := ⟨u X.π X.comm, (H2 X.π X.comm _).2 rfl⟩
-  unique X g := ConeHom.ext ((H2 X.π X.comm g.h).1 g.fac)
+  isTerminal := {
+    u X        := ⟨u X.π X.comm, (H2 X.π X.comm _).2 rfl⟩
+    unique X g := ConeHom.ext ((H2 X.π X.comm g.h).1 g.fac)
+  }
 }
 
 def Lim.lift{JJ CC}{F: Fun JJ CC}(L: Lim F){N'}(π': ∀ J, CC.Hom N' (F J))(H: IsCone F π'):

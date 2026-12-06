@@ -11,9 +11,11 @@ def CoLim.mk{JJ CC: Cat}(F: Fun JJ CC)
   (H2: ∀{N'} π' (H: IsCoCone F (N:=N') π') h, (∀ J, h ≪ π J = π' J) ↔ h = u π' H):
   CoLim F
 := {
-  I          := ⟨N, π, H1⟩
-  u X        := ⟨u X.π X.comm, (H2 X.π X.comm _).2 rfl⟩
-  unique X g := CoConeHom.ext ((H2 X.π X.comm g.h).1 g.fac)
+  I         := ⟨N, π, H1⟩
+  isInitial := {
+    u X        := ⟨u X.π X.comm, (H2 X.π X.comm _).2 rfl⟩
+    unique X g := CoConeHom.ext ((H2 X.π X.comm g.h).1 g.fac)
+  }
 }
 
 def CoLim.lift{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, CC.Hom (F J) N')(H: IsCoCone F π'):

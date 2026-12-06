@@ -17,8 +17,10 @@ def natCat: Cat.{1, 0} := {
 def natCat.initial: InitialObject natCat :=
   {
     I := Nat.zero
-    u := Nat.zero_le
-    unique _ _ := rfl
+    isInitial := {
+      u := Nat.zero_le
+      unique _ _ := rfl
+    }
   }
 
 theorem natCat.is_mono{A B: natCat.Ob}(f: natCat.Hom A B): mono f :=
@@ -42,11 +44,13 @@ def natCat.pullback{A₁ A₂ B: natCat.Ob}
         | PullbackOb.B => Nat.le_trans (Nat.min_le_left A₁ A₂) f₁
       comm _ := rfl
     }
-    u X := {
-      h := Nat.le_min.2 (And.intro (X.π PullbackOb.A₁) (X.π PullbackOb.A₂))
-      fac _ := rfl
+    isTerminal := {
+      u X := {
+        h := Nat.le_min.2 (And.intro (X.π PullbackOb.A₁) (X.π PullbackOb.A₂))
+        fac _ := rfl
+      }
+      unique _ _ := rfl
     }
-    unique _ _ := rfl
   }
 
 def natCat.pushout{A B₁ B₂: natCat.Ob}
@@ -61,9 +65,11 @@ def natCat.pushout{A B₁ B₂: natCat.Ob}
         | PushoutOb.B₂ => Nat.le_max_right B₁ B₂
       comm _ := rfl
     }
-    u X := {
-      h := Nat.max_le.2 (And.intro (X.π PushoutOb.B₁) (X.π PushoutOb.B₂))
-      fac _ := rfl
+    isInitial := {
+      u X := {
+        h := Nat.max_le.2 (And.intro (X.π PushoutOb.B₁) (X.π PushoutOb.B₂))
+        fac _ := rfl
+      }
+      unique _ _ := rfl
     }
-    unique _ _ := rfl
   }

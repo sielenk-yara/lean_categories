@@ -105,28 +105,30 @@ def Equalizer.mk{CC: Cat}{A B}(f₁ f₂: CC.Hom A B)
         | EqualizerHom.f₁ => rfl
         | EqualizerHom.f₂ => Eq.symm H1
     }
-    u X := by
-      let ⟨h, Hh⟩ := H2' X
+    isTerminal := {
+      u X := by
+        let ⟨h, Hh⟩ := H2' X
 
-      refine {
-        h := h,
-        fac J := match J with
-          | EqualizerOb.A => Hh
-          | EqualizerOb.B => by
-              show f₁ ≪ eq ≪ h = _
-              rw [←X.comm equalizerDiagram.f₁, ←Hh]
-              show _ = f₁ ≪ (eq ≪ h)
-              rw [CC.assoc]
-      }
+        refine {
+          h := h,
+          fac J := match J with
+            | EqualizerOb.A => Hh
+            | EqualizerOb.B => by
+                show f₁ ≪ eq ≪ h = _
+                rw [←X.comm equalizerDiagram.f₁, ←Hh]
+                show _ = f₁ ≪ (eq ≪ h)
+                rw [CC.assoc]
+        }
 
-    unique X g := by
-      let ⟨h, Hh⟩ := H2' X
-      apply ConeHom.ext
-      show g.h = h
-      have Hg: eq ≪ g.h = X.π equalizerDiagram.A := g.fac equalizerDiagram.A
-      rw [←Hg] at Hh
-      apply Eq.symm
-      apply H3 Hh
+      unique X g := by
+        let ⟨h, Hh⟩ := H2' X
+        apply ConeHom.ext
+        show g.h = h
+        have Hg: eq ≪ g.h = X.π equalizerDiagram.A := g.fac equalizerDiagram.A
+        rw [←Hg] at Hh
+        apply Eq.symm
+        apply H3 Hh
+    }
   }
 
 abbrev Equalizer.E{CC: Cat.{m, n}}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}
@@ -185,28 +187,30 @@ def CoEqualizer.mk{CC: Cat}{A B}(f₁ f₂: CC.Hom A B)
         | EqualizerHom.f₁ => rfl
         | EqualizerHom.f₂ => Eq.symm H1
     }
-    u X := by
-      let ⟨h, Hh⟩ := H2' X
+    isInitial := {
+      u X := by
+        let ⟨h, Hh⟩ := H2' X
 
-      refine {
-        h := h,
-        fac J := match J with
-          | EqualizerOb.A => by
-              show h ≪ (q ≪ f₁) = _
-              rw [←X.comm equalizerDiagram.f₁, ←Hh]
-              show _ = h ≪ q ≪ f₁
-              rw [CC.assoc]
-          | EqualizerOb.B => Hh
-      }
+        refine {
+          h := h,
+          fac J := match J with
+            | EqualizerOb.A => by
+                show h ≪ (q ≪ f₁) = _
+                rw [←X.comm equalizerDiagram.f₁, ←Hh]
+                show _ = h ≪ q ≪ f₁
+                rw [CC.assoc]
+            | EqualizerOb.B => Hh
+        }
 
-    unique X g := by
-      let ⟨h, Hh⟩ := H2' X
-      apply CoConeHom.ext
-      show g.h = h
-      have Hg: g.h ≪ q = X.π equalizerDiagram.B := g.fac equalizerDiagram.B
-      rw [←Hg] at Hh
-      apply Eq.symm
-      apply H3 Hh
+      unique X g := by
+        let ⟨h, Hh⟩ := H2' X
+        apply CoConeHom.ext
+        show g.h = h
+        have Hg: g.h ≪ q = X.π equalizerDiagram.B := g.fac equalizerDiagram.B
+        rw [←Hg] at Hh
+        apply Eq.symm
+        apply H3 Hh
+    }
   }
 
 abbrev CoEqualizer.Q{CC: Cat.{m, n}}{A B: CC.Ob}
