@@ -1,4 +1,7 @@
 import Primus.Core.Category
+import Primus.Core.Isomorphism
+import Primus.Core.Initial
+import Primus.Core.Terminal
 import Primus.Diagrams.Zero
 import Primus.Diagrams.One
 
@@ -44,12 +47,6 @@ def Fun.onIso{CC DD: Cat}(F: Fun CC DD){A B: CC.Ob}:
     rw [H2]
     simp only [F.preserves_id]
 
-def Fun.core{CC DD: Cat}(F: Fun CC DD): Fun CC.core DD.core := {
-  onOb := F
-  onHom := F.onIso
-  preserves_id := Cat.core.hom_ext F.preserves_id
-  preserves_compose := Cat.core.hom_ext F.preserves_compose
-}
 
 def fun_eq_as_iso{CC DD: Cat}{F G: Fun CC DD}(H: F = G)(A: CC.Ob):
   DD.Iso (F A) (G A)
@@ -217,35 +214,6 @@ def equivalent(CC DD: Cat): Prop :=
   ∃(F: Fun CC DD), equivalence F
 
 
-def Cat.core_inclusion CC: Fun CC.core CC := {
-  onOb A := A
-  onHom i := i.f
-  preserves_id := (Cat.core.id_f _).symm
-  preserves_compose := Cat.core.compose_f _ _
-}
-
-theorem Cat.core_inclusion.faithful(CC: Cat):
-  faithful CC.core_inclusion
-:= by
-  intros A B f₁ f₂ H
-  apply Cat.Iso.ext H
-
-
-def Cat.core_functor: Fun categoryCat categoryCat := {
-  onOb := Cat.core
-  onHom := Fun.core
-  preserves_id := by
-    intro A
-    rfl
-  preserves_compose := by
-    intros A B C g f
-    rfl
-}
-
-theorem Fun.core_inclusion_naturality{CC DD: Cat}(F: Fun CC DD):
-  DD.core_inclusion.compose F.core = F.compose CC.core_inclusion
-:= by
-  ext A B i <;> rfl
 
 def equivalence_terminal{CC DD}:
     Equivalent CC DD -> TerminalObject CC -> TerminalObject DD

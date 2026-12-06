@@ -1,6 +1,7 @@
 import Primus.Core.Category
 import Primus.Core.Functor
 import Primus.Core.NatTrans
+import Primus.Core.Core
 import Primus.Core.Opposite
 
 
