@@ -37,13 +37,13 @@ instance{CC: Cat}: Trans CC.Hom CC.Hom CC.Hom where
   trans f g := g ≪ f
 
 
-@[reducible] def isomorphic{CC: Cat}(A B: CC.Ob): Prop :=
+@[reducible] def Isomorphic{CC: Cat}(A B: CC.Ob): Prop :=
   ∃(f: A ⟶ B)(g: B ⟶ A), g ≪ f = 𝟙 ∧ f ≪ g = 𝟙
 
-@[reducible] def skeletal(CC: Cat): Prop :=
-  ∀(A B: CC.Ob), isomorphic A B → A = B
+@[reducible] def Cat.IsSkeletal(CC: Cat): Prop :=
+  ∀(A B: CC.Ob), Isomorphic A B → A = B
 
-@[reducible] def thin(CC: Cat): Prop :=
+@[reducible] def Cat.IsThin(CC: Cat): Prop :=
   ∀(A B: CC.Ob)(f₁ f₂: A ⟶ B), f₁ = f₂
 
 
@@ -52,36 +52,36 @@ section MorphismProperties
   variable {A B: CC.Ob}
   variable (f: A ⟶ B)
 
-  def mono: Prop :=
+  def IsMono: Prop :=
     ∀{X: CC.Ob}{g1 g2: X ⟶ A}, f ≪ g1 = f ≪ g2 → g1 = g2
 
-  def epi: Prop :=
+  def IsEpi: Prop :=
     ∀{X: CC.Ob}{g1 g2: B ⟶ X}, g1 ≪ f = g2 ≪ f → g1 = g2
 
   def inverse(g: B ⟶ A): Prop :=
     g ≪ f = 𝟙 ∧ f ≪ g = 𝟙
 
-  def splitMono: Prop :=
+  def IsSplitMono: Prop :=
     ∃(g: B ⟶ A), g ≪ f = 𝟙
 
-  def splitEpi: Prop :=
+  def IsSplitEpi: Prop :=
     ∃(g: B ⟶ A), f ≪ g = 𝟙
 
-  def iso: Prop :=
+  def IsIso: Prop :=
     ∃(g: B ⟶ A), inverse f g
 
 
-  theorem split_mono_to_mono: splitMono f → mono f
+  theorem split_mono_to_mono: IsSplitMono f → IsMono f
   := by
     intro ⟨g, H1⟩ X g1 g2 H2
     rw [←CC.left_id g1, ←CC.left_id g2, ←H1, ←Cat.assoc, ←Cat.assoc, H2]
 
-  theorem split_epi_to_epi: splitEpi f → epi f
+  theorem split_epi_to_epi: IsSplitEpi f → IsEpi f
   := by
     intro ⟨g, H1⟩ X g1 g2 H2
     rw [←CC.right_id g1, ←CC.right_id g2, ←H1, Cat.assoc, Cat.assoc, H2]
 
-  theorem iso_to_isomorphic: iso f → isomorphic A B
+  theorem iso_to_isomorphic: IsIso f → Isomorphic A B
   := by
     intro ⟨g, ⟨H1, H2⟩⟩
     exists f

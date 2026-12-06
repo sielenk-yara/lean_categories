@@ -54,7 +54,7 @@ def Cat.core_inclusion CC: Fun CC.core CC := {
 }
 
 theorem Cat.core_inclusion.faithful(CC: Cat):
-  faithful CC.core_inclusion
+  CC.core_inclusion.IsFaithful
 := by
   intros A B f₁ f₂ H
   apply Cat.Iso.ext H

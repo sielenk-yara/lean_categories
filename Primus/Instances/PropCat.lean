@@ -34,13 +34,13 @@ def propCat.terminal: propCat.TerminalOb := {
   }
 }
 
-theorem propCat.is_mono{A B: propCat.Ob}(f: propCat.Hom A B): mono f :=
+theorem propCat.is_mono{A B: propCat.Ob}(f: propCat.Hom A B): IsMono f :=
   λ _ ↦ rfl
 
-theorem propCat.is_epi{A B: propCat.Ob}(f: propCat.Hom A B): epi f :=
+theorem propCat.is_epi{A B: propCat.Ob}(f: propCat.Hom A B): IsEpi f :=
   λ _ ↦ rfl
 
-theorem propCat.is_thin: thin propCat :=
+theorem propCat.is_thin: propCat.IsThin :=
   λ _ _ _ _ ↦ rfl
 
 def propCat.lim{JJ: Cat}(F: Fun JJ propCat): Lim F := {

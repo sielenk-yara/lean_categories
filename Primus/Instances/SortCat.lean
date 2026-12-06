@@ -48,7 +48,7 @@ theorem sortCat.obToHom.surjective(A: sortCat.Ob):
   λ f => ⟨f PUnit.unit, rfl⟩
 
 theorem sortCat.mono_to_injective{A B: sortCat.Ob}(f: sortCat.Hom A B):
-  mono f → Function.Injective f
+  IsMono f → Function.Injective f
 := by
   intro H1 x1 x2 H2
   rw [←@obToHom.injective A x1 x2]
@@ -57,7 +57,7 @@ theorem sortCat.mono_to_injective{A B: sortCat.Ob}(f: sortCat.Hom A B):
   assumption
 
 theorem sortCat.injective_to_mono{A B: sortCat.Ob}(f: sortCat.Hom A B):
-  Function.Injective f → mono f
+  Function.Injective f → IsMono f
 := by
   intro H1 X g1 g2 H2
   funext x
@@ -67,12 +67,12 @@ theorem sortCat.injective_to_mono{A B: sortCat.Ob}(f: sortCat.Hom A B):
   rfl
 
 theorem sortCat.mono_iff_injective{A B: sortCat.Ob}(f: sortCat.Hom A B):
-  mono f ↔ Function.Injective f
+  IsMono f ↔ Function.Injective f
 :=
   ⟨mono_to_injective f, injective_to_mono f⟩
 
 theorem sortCat.epi_to_surjective{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
-  epi f → Function.Surjective f
+  IsEpi f → Function.Surjective f
 := by
   intro Hepi b
   let g1: sortCat.Hom B _ := λ b' => ULift.up True
@@ -85,7 +85,7 @@ theorem sortCat.epi_to_surjective{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
   exact ⟨a', rfl⟩
 
 theorem sortCat.surjective_to_epi{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
-  Function.Surjective f → epi f
+  Function.Surjective f → IsEpi f
 := by
   intro Hsurj C g1 g2 Heq1
   funext b
@@ -95,13 +95,13 @@ theorem sortCat.surjective_to_epi{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
   rw [Heq1]
 
 theorem sortCat.epi_iff_surjective{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
-  epi f ↔ Function.Surjective f
+  IsEpi f ↔ Function.Surjective f
 :=
   ⟨epi_to_surjective f, surjective_to_epi f⟩
 
 
 theorem sortCat.split_epi_to_surjective{A B: sortCat.Ob}(f: sortCat.Hom A B):
-  splitEpi f → Function.Surjective f
+  IsSplitEpi f → Function.Surjective f
 := by
   intro ⟨g, H1⟩ b
   refine  ⟨g b, ?_⟩
@@ -109,7 +109,7 @@ theorem sortCat.split_epi_to_surjective{A B: sortCat.Ob}(f: sortCat.Hom A B):
   exact (congrFun H1 b)
 
 theorem sortCat.surjective_to_split_epi{A B: sortCat.Ob}(f: sortCat.Hom A B):
-  Function.Surjective f → splitEpi f
+  Function.Surjective f → IsSplitEpi f
 := by
   intro H1
   refine ⟨λ b => Classical.choose (H1 b), ?_⟩
@@ -117,12 +117,12 @@ theorem sortCat.surjective_to_split_epi{A B: sortCat.Ob}(f: sortCat.Hom A B):
   exact Classical.choose_spec (H1 b)
 
 theorem sortCat.split_epi_iff_surjective{A B: sortCat.Ob}(f: sortCat.Hom A B):
-  splitEpi f ↔ Function.Surjective f
+  IsSplitEpi f ↔ Function.Surjective f
 :=
   ⟨split_epi_to_surjective f, surjective_to_split_epi f⟩
 
 theorem sortCat.epi_to_split_epi.{m}{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
-  epi f → splitEpi f
+  IsEpi f → IsSplitEpi f
 := by
   intro H
   apply surjective_to_split_epi f

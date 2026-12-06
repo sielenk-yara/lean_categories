@@ -66,38 +66,33 @@ section FunctorProperties
   variable {CC DD: Cat}
   variable (F: Fun CC DD)
 
-  def faithful: Prop :=
+  def Fun.IsFaithful: Prop :=
     ∀{A B: CC.Ob}, Function.Injective (@F.onHom A B)
 
-  def full: Prop :=
+  def Fun.IsFullProp: Prop :=
     ∀{A B: CC.Ob}, Function.Surjective (@F.onHom A B)
 
-  def fullyFaithful: Prop :=
-    full F ∧ faithful F
+  def Fun.IsFullyFaithful: Prop :=
+    IsFullProp F ∧ IsFaithful F
 
-  def essentiallySurjective: Prop :=
-    ∀(D: DD.Ob), ∃(C: CC.Ob), isomorphic (F C) D
-
-  def equivalence: Prop :=
-    fullyFaithful F ∧ essentiallySurjective F
-
-  structure Full where
+  structure Fun.IsFull where
     preimage{A B}: DD.Hom (F A) (F B) → CC.Hom A B
     map_preimage{A B}(g: DD.Hom (F A) (F B)): F.onHom (preimage g) = g
 
-  structure EssSurj where
+  structure Fun.IsEssentiallySurjective where
     pre: DD.Ob → CC.Ob
     iso D: DD.Iso (F (pre D)) D
 
-  structure Equiv where
-    full    : Full F
-    faithful: faithful F
-    essSurj : EssSurj F
+  structure Fun.IsEquivalence where
+    isfull               : F.IsFull
+    faithful             : F.IsFaithful
+    essentiallySurjective: F.IsEssentiallySurjective
+
 end FunctorProperties
 
 structure Equivalent(CC DD: Cat) where
   E: Fun CC DD
-  is_equivalence: Equiv E
+  is_equivalence: E.IsEquivalence
 
 
 def Fun.id.{m, n}(AA: Cat.{m, n}): Fun.{m, n, m, n} AA AA := {
@@ -192,7 +187,7 @@ def categoryCat.initial: categoryCat.InitialOb := {
 
 
 theorem faithful_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
-  faithful F → faithful G → faithful (categoryCat.compose G F)
+  F.IsFaithful → G.IsFaithful → (categoryCat.compose G F).IsFaithful
 := by
   intro H1 H2 A B f1 f2 H3
   apply H1
@@ -200,7 +195,7 @@ theorem faithful_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
   apply H3
 
 theorem full_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
-  full F → full G → full (categoryCat.compose G F)
+  F.IsFullProp → G.IsFullProp → (categoryCat.compose G F).IsFullProp
 := by
   intro H1 H2 A B g
   let ⟨a, H3⟩ := (H2 g)
@@ -208,11 +203,6 @@ theorem full_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
   exists b
   rw [←H3, ←H4]
   rfl
-
-
-def equivalent(CC DD: Cat): Prop :=
-  ∃(F: Fun CC DD), equivalence F
-
 
 
 def equivalence_terminal{CC DD}:

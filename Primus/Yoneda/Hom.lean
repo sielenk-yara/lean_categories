@@ -47,7 +47,7 @@ def yoneda{CC: Cat}(F: Fun (op CC) sortCat)(X: CC.Ob):
     simp only
     rw [CC.left_id f]
 
-def yonedaEmbedding CC:
+def Cat.yonedaEmbedding CC:
   Fun CC (functorCat (op CC) sortCat)
 := {
   onOb := homFun
@@ -71,24 +71,24 @@ def yonedaEmbedding CC:
     rw [CC.assoc]
 }
 
-theorem yonedaEmbedding.is_faithful CC:
-  faithful (yonedaEmbedding CC)
+theorem yonedaEmbedding.is_faithful(CC: Cat):
+  CC.yonedaEmbedding.IsFaithful
 := by
   intro X Y f1 f2 H1
-  let ye := yonedaEmbedding CC
+  let ye := CC.yonedaEmbedding
   let nt₁ := ye.onHom f1
   let nt₂ := ye.onHom f2
   change nt₁ = nt₂ at H1
   have H2: nt₁.η X (CC.id X) = nt₂.η X (CC.id X) := by rw [H1]
-  simp only [yonedaEmbedding, Cat.right_id, ye, nt₁, nt₂] at H2
+  simp only [Cat.yonedaEmbedding, Cat.right_id, ye, nt₁, nt₂] at H2
   assumption
 
-theorem yonedaEmbedding.is_full CC:
-  full (yonedaEmbedding CC)
+theorem yonedaEmbedding.is_full(CC: Cat):
+  CC.yonedaEmbedding.IsFullProp
 := by
   intros X Y nt
   refine ⟨nt.η X (CC.id X), ?_⟩
-  simp only [yonedaEmbedding]
+  simp only [Cat.yonedaEmbedding]
   congr
   funext Z f
   let g: CC.Hom X X → CC.Hom Z Y := λ h ↦ (nt.η X h) ≪ f
@@ -99,7 +99,7 @@ theorem yonedaEmbedding.is_full CC:
   eq_refl
 
 theorem yonedaEmbedding.is_fullyFaithful(CC: Cat):
-  fullyFaithful (yonedaEmbedding CC)
+  CC.yonedaEmbedding.IsFullyFaithful
 := by
   and_intros
   . apply yonedaEmbedding.is_full

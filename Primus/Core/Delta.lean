@@ -21,7 +21,7 @@ def deltaFun JJ CC: Fun CC (functorCat JJ CC) := {
 }
 
 theorem deltaFun.faithful{JJ CC}[HJ: Nonempty JJ.Ob]:
-   faithful (deltaFun JJ CC)
+   (deltaFun JJ CC).IsFaithful
 := by
   intros A B f₁ f₂
   let ff₁ := (deltaFun JJ CC).onHom f₁

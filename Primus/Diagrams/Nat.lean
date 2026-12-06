@@ -23,7 +23,7 @@ def natCat.initial: natCat.InitialOb :=
     }
   }
 
-theorem natCat.is_mono{A B: natCat.Ob}(f: natCat.Hom A B): mono f :=
+theorem natCat.is_mono{A B: natCat.Ob}(f: natCat.Hom A B): IsMono f :=
   λ _ => rfl
 
 def natCat.equalizer{A B: natCat.Ob}(f₁ f₂: natCat.Hom A B): Equalizer f₁ f₂ :=

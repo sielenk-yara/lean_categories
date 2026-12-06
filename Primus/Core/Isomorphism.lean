@@ -49,19 +49,19 @@ theorem Cat.Iso.ext{CC: Cat}{A B: CC.Ob}{i₁ i₂: A ≅ B}:
 
 
 theorem Cat.Iso.is_mono{CC: Cat}{A B: CC.Ob}(i: A ≅ B):
-  mono i.f
+  IsMono i.f
 := by
   intros C g₁ g₂ H1
   rw [←CC.left_id g₁, ←i.gf_is_id, ←Cat.assoc, H1, Cat.assoc, i.gf_is_id, CC.left_id g₂]
 
 theorem Cat.Iso.is_epi{CC: Cat}{A B: CC.Ob}(i: A ≅ B):
-  epi i.f
+  IsEpi i.f
 := by
   intros C g₁ g₂ H1
   rw [←CC.right_id g₁, ←i.fg_is_id, Cat.assoc, H1, ←Cat.assoc, i.fg_is_id, CC.right_id g₂]
 
 theorem Cat.Iso.is_iso{CC: Cat}{A B: CC.Ob}(i: A ≅ B):
-  iso i.f
+  IsIso i.f
 :=
   ⟨i.g, i.gf_is_id, i.fg_is_id⟩
 
@@ -76,7 +76,7 @@ def eq_as_iso{CC: Cat}{A B: CC.Ob}(H: A = B): A ≅ B :=
 
 
 def Cat.Iso.of_split_mono{CC: Cat}{A B: CC.Ob}(f: A ⟶ B)(g: B ⟶ A):
-  g ≪ f = 𝟙 → epi f → CC.Iso A B
+  g ≪ f = 𝟙 → IsEpi f → CC.Iso A B
 := by
   intro H1 H2
   refine ⟨f, g, H1, H2 ?_⟩
@@ -84,14 +84,14 @@ def Cat.Iso.of_split_mono{CC: Cat}{A B: CC.Ob}(f: A ⟶ B)(g: B ⟶ A):
   simp only [Cat.right_id, Cat.left_id]
 
 def Cat.Iso.of_split_epi{CC: Cat}{A B: CC.Ob}(f: A ⟶ B)(g: B ⟶ A):
-  f ≪ g = 𝟙 → mono f → CC.Iso A B
+  f ≪ g = 𝟙 → IsMono f → CC.Iso A B
 := by
   intro H1 H2
   refine ⟨f, g, H2 ?_, H1⟩
   rw [Cat.assoc, H1]
   simp only [Cat.right_id, Cat.left_id]
 
-theorem id_is_iso{CC: Cat}(A: CC.Ob): iso (CC.id A) :=
+theorem id_is_iso{CC: Cat}(A: CC.Ob): IsIso (CC.id A) :=
   (id_as_iso A).is_iso
 
 
@@ -104,11 +104,11 @@ instance{CC: Cat}: Trans CC.Iso CC.Iso CC.Iso where
 
 
 theorem split_mono_epi_to_iso{CC: Cat}{A B: CC.Ob}(f: A ⟶ B):
-  splitMono f → epi f → iso f
+  IsSplitMono f → IsEpi f → IsIso f
 :=
   λ ⟨g, H1⟩ H2 => (Cat.Iso.of_split_mono f g H1 H2).is_iso
 
 theorem split_epi_mono_to_iso{CC: Cat}{A B: CC.Ob}(f: A ⟶ B):
-  splitEpi f → mono f → iso f
+  IsSplitEpi f → IsMono f → IsIso f
 :=
   λ ⟨g, H1⟩ H2 => (Cat.Iso.of_split_epi f g H1 H2).is_iso

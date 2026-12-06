@@ -84,7 +84,7 @@ def Equalizer.mk{CC: Cat}{A B}(f₁ f₂: CC.Hom A B)
   (eq: CC.Hom E A)
   (H1: f₁ ≪ eq = f₂ ≪ eq)
   (H2: ∀{O}(m: CC.Hom O A), f₁ ≪ m = f₂ ≪ m -> { u // eq ≪ u = m })
-  (H3: mono eq):
+  (H3: IsMono eq):
   Equalizer f₁ f₂
 := by
   let H2'(X: (coneCat (equalizerFunctor f₁ f₂)).Ob) :=
@@ -142,7 +142,7 @@ abbrev Equalizer.eq{CC: Cat.{m, n}}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}
   e.T.π equalizerDiagram.A
 
 theorem Equalizer.eq_is_mono{CC: Cat}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}(E: Equalizer f₁ f₂):
-  mono E.eq
+  IsMono E.eq
 := by
   intro O u₁ u₂ Hu
   ext J
@@ -166,7 +166,7 @@ def CoEqualizer.mk{CC: Cat}{A B}(f₁ f₂: CC.Hom A B)
   (q: CC.Hom B Q)
   (H1: q ≪ f₁ = q ≪ f₂)
   (H2: ∀{O}(m: CC.Hom B O), m ≪ f₁ = m ≪ f₂ -> { u // u ≪ q = m })
-  (H3: epi q):
+  (H3: IsEpi q):
   CoEqualizer f₁ f₂
 := by
   let H2'(X: (coConeCat (equalizerFunctor f₁ f₂)).Ob) :=
@@ -227,7 +227,7 @@ abbrev CoEqualizer.q{CC: Cat.{m, n}}{A B: CC.Ob}
   e.I.π equalizerDiagram.B
 
 theorem CoEqualizer.q_is_epi{CC: Cat}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}(E: CoEqualizer f₁ f₂):
-  epi E.q
+  IsEpi E.q
 := by
   intro O u₁ u₂ Hu
   ext J
