@@ -8,9 +8,9 @@ import Primus.Diagrams.One
 
 structure Fun(CC DD: Cat): Sort _ where
   onOb: CC.Ob -> DD.Ob
-  onHom{A B: CC.Ob}: CC.Hom A B -> DD.Hom (onOb A) (onOb B)
+  onHom{A B: CC.Ob}: (A ⟶ B) -> (onOb A ⟶ onOb B)
   preserves_id{A: CC.Ob}: onHom (A:=A) 𝟙 = 𝟙
-  preserves_compose{A B C: CC.Ob}{g: CC.Hom B C}{f: CC.Hom A B}:
+  preserves_compose{A B C: CC.Ob}{g: B ⟶ C}{f: A ⟶ B}:
          onHom (g ≪ f) = onHom g ≪ onHom f
 
 attribute [simp] Fun.preserves_id
@@ -22,7 +22,7 @@ instance {CC DD: Cat}: CoeFun (Fun CC DD) (λ _ => CC.Ob → DD.Ob) where
 @[ext]
 theorem Fun.ext{CC DD: Cat}{F G: Fun CC DD}
     (h_ob : ∀ A, F A = G A)
-    (h_hom : ∀{A B}(f : CC.Hom A B), F.onHom f ≍ G.onHom f):
+    (h_hom : ∀{A B}(f : A ⟶ B), F.onHom f ≍ G.onHom f):
     F = G
 := by
   cases F with | mk Fob Fhom Fid Fcomp =>
@@ -55,7 +55,7 @@ def fun_eq_as_iso{CC DD: Cat}{F G: Fun CC DD}(H: F = G)(A: CC.Ob):
   | rfl => id_as_iso _
 
 theorem Fun.congr_hom{CC DD: Cat}{F G: Fun CC DD}(H: F = G)
-  {X Y: CC.Ob}(f: CC.Hom X Y):
+  {X Y: CC.Ob}(f: X ⟶ Y):
   F.onHom f = (fun_eq_as_iso H Y).g ≪ G.onHom f ≪ (fun_eq_as_iso H X).f
 := by
   subst H
@@ -76,12 +76,12 @@ section FunctorProperties
     IsFullProp F ∧ IsFaithful F
 
   structure Fun.IsFull where
-    preimage{A B}: DD.Hom (F A) (F B) → CC.Hom A B
-    map_preimage{A B}(g: DD.Hom (F A) (F B)): F.onHom (preimage g) = g
+    preimage{A B}: (F A ⟶ F B) → (A ⟶ B)
+    map_preimage{A B}(g: F A  ⟶ F B): F.onHom (preimage g) = g
 
   structure Fun.IsEssentiallySurjective where
     pre: DD.Ob → CC.Ob
-    iso D: DD.Iso (F (pre D)) D
+    iso D: F (pre D) ≅ D
 
   structure Fun.IsEquivalence where
     isfull               : F.IsFull

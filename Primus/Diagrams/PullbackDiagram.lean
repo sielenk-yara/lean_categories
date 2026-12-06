@@ -56,7 +56,7 @@ def pullbackDiagram: Cat.{1, 1} := {
 
 
 def pullbackFunctor{CC: Cat}{A₁ A₂ B: CC.Ob}
-    (f₁: CC.Hom A₁ B)(f₂: CC.Hom A₂ B): Fun pullbackDiagram CC := {
+    (f₁: A₁ ⟶ B)(f₂: A₂ ⟶ B): Fun pullbackDiagram CC := {
   onOb A := match A with
     | PullbackOb.A₁ => A₁
     | PullbackOb.A₂ => A₂
@@ -74,5 +74,5 @@ def pullbackFunctor{CC: Cat}{A₁ A₂ B: CC.Ob}
 }
 
 def Pullback{CC: Cat}{A₁ A₂ B: CC.Ob}
-    (f₁: CC.Hom A₁ B)(f₂: CC.Hom A₂ B) :=
+    (f₁: A₁ ⟶ B)(f₂: A₂ ⟶ B) :=
   Lim (pullbackFunctor f₁ f₂)

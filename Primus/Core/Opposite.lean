@@ -3,7 +3,7 @@ import Primus.Core.Category
 
 abbrev op(CC: Cat): Cat := {
   Ob := CC.Ob,
-  Hom A B := CC.Hom B A,
+  Hom A B := B ⟶ A,
   id := CC.id,
   compose g f := f ≪ g,
   left_id := CC.right_id

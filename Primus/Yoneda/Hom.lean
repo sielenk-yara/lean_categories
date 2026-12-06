@@ -91,7 +91,7 @@ theorem yonedaEmbedding.is_full(CC: Cat):
   simp only [Cat.yonedaEmbedding]
   congr
   funext Z f
-  let g: CC.Hom X X → CC.Hom Z Y := λ h ↦ (nt.η X h) ≪ f
+  let g: (X ⟶ X) → (Z ⟶ Y) := λ h ↦ (nt.η X h) ≪ f
   have H1 : (λ h ↦ nt.η Z (h ≪ f)) = g := nt.naturality f
   show g 𝟙 = _
   rw [←H1]

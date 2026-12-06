@@ -3,21 +3,21 @@ import Primus.Core.Functor
 
 @[ext]
 structure NaturalTransformation{CC DD: Cat}(F G: Fun CC DD): Sort _ where
-  η: (A: CC.Ob) -> DD.Hom (F A) (G A)
-  naturality{A B}(f: CC.Hom A B): η B ≪ F.onHom f = G.onHom f ≪ η A
+  η: (A: CC.Ob) -> (F A ⟶ G A)
+  naturality{A B}(f: A ⟶ B): η B ≪ F.onHom f = G.onHom f ≪ η A
 
 instance {CC DD: Cat} {F G: Fun CC DD} :
-    CoeFun (NaturalTransformation F G) (λ _ => ∀ A : CC.Ob, DD.Hom (F A) (G A)) where
+    CoeFun (NaturalTransformation F G) (λ _ => ∀ A : CC.Ob, F A ⟶ G A) where
   coe α := α.η
 
 
 @[ext]
 structure NaturalIso{CC DD: Cat}(F G: Fun CC DD): Sort _ where
-  η: (A: CC.Ob) -> DD.Iso (F A) (G A)
-  naturality{A B}(f: CC.Hom A B): (η B).f ≪ F.onHom f = G.onHom f ≪ (η A).f
+  η: (A: CC.Ob) -> F A ≅ G A
+  naturality{A B}(f: A ⟶ B): (η B).f ≪ F.onHom f = G.onHom f ≪ (η A).f
 
 instance {CC DD: Cat}{F G: Fun CC DD} :
-    CoeFun (NaturalIso F G) (λ _ => ∀ A : CC.Ob, DD.Iso (F A) (G A)) where
+    CoeFun (NaturalIso F G) (λ _ => ∀ A : CC.Ob, F A ≅ G A) where
   coe α := α.η
 
 def NaturalIso.inverse{CC DD: Cat}{F G: Fun CC DD}:

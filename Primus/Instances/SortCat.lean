@@ -47,7 +47,7 @@ theorem sortCat.obToHom.surjective(A: sortCat.Ob):
 :=
   λ f => ⟨f PUnit.unit, rfl⟩
 
-theorem sortCat.mono_to_injective{A B: sortCat.Ob}(f: sortCat.Hom A B):
+theorem sortCat.mono_to_injective{A B: sortCat.Ob}(f: A ⟶ B):
   IsMono f → Function.Injective f
 := by
   intro H1 x1 x2 H2
@@ -56,7 +56,7 @@ theorem sortCat.mono_to_injective{A B: sortCat.Ob}(f: sortCat.Hom A B):
   funext t
   assumption
 
-theorem sortCat.injective_to_mono{A B: sortCat.Ob}(f: sortCat.Hom A B):
+theorem sortCat.injective_to_mono{A B: sortCat.Ob}(f: A ⟶ B):
   Function.Injective f → IsMono f
 := by
   intro H1 X g1 g2 H2
@@ -66,17 +66,17 @@ theorem sortCat.injective_to_mono{A B: sortCat.Ob}(f: sortCat.Hom A B):
   rw [H2]
   rfl
 
-theorem sortCat.mono_iff_injective{A B: sortCat.Ob}(f: sortCat.Hom A B):
+theorem sortCat.mono_iff_injective{A B: sortCat.Ob}(f: A ⟶ B):
   IsMono f ↔ Function.Injective f
 :=
   ⟨mono_to_injective f, injective_to_mono f⟩
 
-theorem sortCat.epi_to_surjective{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
+theorem sortCat.epi_to_surjective{A B: sortCat.{m+1}.Ob}(f: A ⟶ B):
   IsEpi f → Function.Surjective f
 := by
   intro Hepi b
-  let g1: sortCat.Hom B _ := λ b' => ULift.up True
-  let g2: sortCat.Hom B _ := λ b' => ULift.up (∃a, f a = b')
+  let g1: B ⟶ _ := λ b' => ULift.up True
+  let g2: B ⟶ _ := λ b' => ULift.up (∃a, f a = b')
   show (g2 b).down
   rw [←@Hepi _ g1 g2 ?_]
   exact True.intro
@@ -84,7 +84,7 @@ theorem sortCat.epi_to_surjective{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
   simp [sortCat, g1, g2]
   exact ⟨a', rfl⟩
 
-theorem sortCat.surjective_to_epi{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
+theorem sortCat.surjective_to_epi{A B: sortCat.{m+1}.Ob}(f: A ⟶ B):
   Function.Surjective f → IsEpi f
 := by
   intro Hsurj C g1 g2 Heq1
@@ -94,13 +94,13 @@ theorem sortCat.surjective_to_epi{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
   show (g1 ≪ f) a = (g2 ≪ f) a
   rw [Heq1]
 
-theorem sortCat.epi_iff_surjective{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
+theorem sortCat.epi_iff_surjective{A B: sortCat.{m+1}.Ob}(f: A ⟶ B):
   IsEpi f ↔ Function.Surjective f
 :=
   ⟨epi_to_surjective f, surjective_to_epi f⟩
 
 
-theorem sortCat.split_epi_to_surjective{A B: sortCat.Ob}(f: sortCat.Hom A B):
+theorem sortCat.split_epi_to_surjective{A B: sortCat.Ob}(f: A ⟶ B):
   IsSplitEpi f → Function.Surjective f
 := by
   intro ⟨g, H1⟩ b
@@ -108,7 +108,7 @@ theorem sortCat.split_epi_to_surjective{A B: sortCat.Ob}(f: sortCat.Hom A B):
   show (f ≪ g) b = b
   exact (congrFun H1 b)
 
-theorem sortCat.surjective_to_split_epi{A B: sortCat.Ob}(f: sortCat.Hom A B):
+theorem sortCat.surjective_to_split_epi{A B: sortCat.Ob}(f: A ⟶ B):
   Function.Surjective f → IsSplitEpi f
 := by
   intro H1
@@ -116,12 +116,12 @@ theorem sortCat.surjective_to_split_epi{A B: sortCat.Ob}(f: sortCat.Hom A B):
   funext b
   exact Classical.choose_spec (H1 b)
 
-theorem sortCat.split_epi_iff_surjective{A B: sortCat.Ob}(f: sortCat.Hom A B):
+theorem sortCat.split_epi_iff_surjective{A B: sortCat.Ob}(f: A ⟶ B):
   IsSplitEpi f ↔ Function.Surjective f
 :=
   ⟨split_epi_to_surjective f, surjective_to_split_epi f⟩
 
-theorem sortCat.epi_to_split_epi.{m}{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
+theorem sortCat.epi_to_split_epi.{m}{A B: sortCat.{m+1}.Ob}(f: A ⟶ B):
   IsEpi f → IsSplitEpi f
 := by
   intro H
@@ -129,7 +129,7 @@ theorem sortCat.epi_to_split_epi.{m}{A B: sortCat.{m+1}.Ob}(f: sortCat.Hom A B):
   apply epi_to_surjective f H
 
 
-def sortCat.equalizer{A B: sortCat.Ob}(f₁ f₂: sortCat.Hom A B):
+def sortCat.equalizer{A B: sortCat.Ob}(f₁ f₂: A ⟶ B):
   Equalizer f₁ f₂
 := by
   refine Equalizer.mk f₁ f₂ { a // f₁ a = f₂ a } Subtype.val
@@ -149,7 +149,7 @@ def sortCat.equalizer{A B: sortCat.Ob}(f₁ f₂: sortCat.Hom A B):
     show (Subtype.val ≪ g₁) a = (Subtype.val ≪ g₂) a
     rw [Hg]
 
-def sortCat.coequalizer{A B: sortCat.Ob}(f₁ f₂: sortCat.Hom A B):
+def sortCat.coequalizer{A B: sortCat.Ob}(f₁ f₂: A ⟶ B):
   CoEqualizer f₁ f₂
 := by
   refine CoEqualizer.mk f₁ f₂
@@ -170,7 +170,7 @@ def sortCat.coequalizer{A B: sortCat.Ob}(f₁ f₂: sortCat.Hom A B):
 
 
 def sortCat.pullback.{u}{X₁ X₂ Y: sortCat.{u+1}.Ob}
-  (f₁: sortCat.Hom X₁ Y)(f₂: sortCat.Hom X₂ Y): Pullback f₁ f₂ :=
+  (f₁: X₁ ⟶ Y)(f₂: X₂ ⟶ Y): Pullback f₁ f₂ :=
 by
   refine {
     T := {

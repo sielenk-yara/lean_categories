@@ -48,7 +48,7 @@ abbrev equalizerDiagram.f₂: equalizerDiagram.Hom A B  := EqualizerHom.f₂
 @[simp] theorem equalizerIdB: EqualizerHom.idB = equalizerDiagram.id equalizerDiagram.B := rfl
 
 def equalizerFunctor.{m, n}{CC: Cat.{m, n}}{A B: CC.Ob}
-    (f₁ f₂: CC.Hom A B): Fun.{1, 1, m, n} equalizerDiagram CC
+    (f₁ f₂: A ⟶ B): Fun.{1, 1, m, n} equalizerDiagram CC
 := {
   onOb X := match X with
     | EqualizerOb.A => A
@@ -64,26 +64,24 @@ def equalizerFunctor.{m, n}{CC: Cat.{m, n}}{A B: CC.Ob}
     cases g <;> cases f <;> simp <;> rfl
 }
 
-@[simp] theorem equalizerF₁{CC: Cat}{A B: CC.Ob}(f₁ f₂: CC.Hom A B):
+@[simp] theorem equalizerF₁{CC: Cat}{A B: CC.Ob}(f₁ f₂: A ⟶ B):
     (equalizerFunctor f₁ f₂).onHom (equalizerDiagram.f₁) = f₁
 :=
   rfl
 
-@[simp] theorem equalizerF₂{CC: Cat}{A B: CC.Ob}(f₁ f₂: CC.Hom A B):
+@[simp] theorem equalizerF₂{CC: Cat}{A B: CC.Ob}(f₁ f₂: A ⟶ B):
     (equalizerFunctor f₁ f₂).onHom (equalizerDiagram.f₂) = f₂
 :=
   rfl
 
-def Equalizer.{m, n}{CC: Cat.{m, n}}{A B: CC.Ob}
-    (f₁: CC.Hom A B)(f₂: CC.Hom A B) : Sort _
-:=
+def Equalizer.{m, n}{CC: Cat.{m, n}}{A B: CC.Ob}(f₁ f₂: A ⟶ B) :=
   Lim (equalizerFunctor f₁ f₂)
 
-def Equalizer.mk{CC: Cat}{A B}(f₁ f₂: CC.Hom A B)
+def Equalizer.mk{CC: Cat}{A B: CC.Ob}(f₁ f₂: A ⟶ B)
   E
-  (eq: CC.Hom E A)
+  (eq: E ⟶ A)
   (H1: f₁ ≪ eq = f₂ ≪ eq)
-  (H2: ∀{O}(m: CC.Hom O A), f₁ ≪ m = f₂ ≪ m -> { u // eq ≪ u = m })
+  (H2: ∀{O}(m: O ⟶ A), f₁ ≪ m = f₂ ≪ m -> { u // eq ≪ u = m })
   (H3: IsMono eq):
   Equalizer f₁ f₂
 := by
@@ -131,17 +129,17 @@ def Equalizer.mk{CC: Cat}{A B}(f₁ f₂: CC.Hom A B)
     }
   }
 
-abbrev Equalizer.E{CC: Cat.{m, n}}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}
+abbrev Equalizer.E{CC: Cat.{m, n}}{A B: CC.Ob}{f₁ f₂: A ⟶ B}
   (e: Equalizer f₁ f₂): CC.Ob
 :=
   e.T.N
 
-abbrev Equalizer.eq{CC: Cat.{m, n}}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}
-  (e: Equalizer f₁ f₂): CC.Hom e.E A
+abbrev Equalizer.eq{CC: Cat.{m, n}}{A B: CC.Ob}{f₁ f₂: A ⟶ B}
+  (e: Equalizer f₁ f₂): e.E ⟶ A
 :=
   e.T.π equalizerDiagram.A
 
-theorem Equalizer.eq_is_mono{CC: Cat}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}(E: Equalizer f₁ f₂):
+theorem Equalizer.eq_is_mono{CC: Cat}{A B: CC.Ob}{f₁ f₂: A ⟶ B}(E: Equalizer f₁ f₂):
   IsMono E.eq
 := by
   intro O u₁ u₂ Hu
@@ -156,16 +154,14 @@ theorem Equalizer.eq_is_mono{CC: Cat}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}(E: Equa
     rw [Hu]
 
 
-def CoEqualizer.{m, n}{CC: Cat.{m, n}}{A B: CC.Ob}
-    (f₁: CC.Hom A B)(f₂: CC.Hom A B) : Sort _
-:=
+def CoEqualizer.{m, n}{CC: Cat.{m, n}}{A B: CC.Ob}(f₁ f₂: A ⟶ B) :=
   CoLim (equalizerFunctor f₁ f₂)
 
-def CoEqualizer.mk{CC: Cat}{A B}(f₁ f₂: CC.Hom A B)
+def CoEqualizer.mk{CC: Cat}{A B: CC.Ob}(f₁ f₂: A ⟶ B)
   Q
-  (q: CC.Hom B Q)
+  (q: B ⟶ Q)
   (H1: q ≪ f₁ = q ≪ f₂)
-  (H2: ∀{O}(m: CC.Hom B O), m ≪ f₁ = m ≪ f₂ -> { u // u ≪ q = m })
+  (H2: ∀{O}(m: B ⟶ O), m ≪ f₁ = m ≪ f₂ -> { u // u ≪ q = m })
   (H3: IsEpi q):
   CoEqualizer f₁ f₂
 := by
@@ -214,19 +210,19 @@ def CoEqualizer.mk{CC: Cat}{A B}(f₁ f₂: CC.Hom A B)
   }
 
 abbrev CoEqualizer.Q{CC: Cat.{m, n}}{A B: CC.Ob}
-  {f₁: CC.Hom A B}{f₂: CC.Hom A B}
+  {f₁ f₂: A ⟶ B}
   (e: CoEqualizer f₁ f₂): CC.Ob
 :=
   e.I.N
 
 abbrev CoEqualizer.q{CC: Cat.{m, n}}{A B: CC.Ob}
-  {f₁: CC.Hom A B}{f₂: CC.Hom A B}
+  {f₁ f₂: A ⟶ B}
   (e: CoEqualizer f₁ f₂):
-  CC.Hom B e.Q
+  B ⟶ e.Q
 :=
   e.I.π equalizerDiagram.B
 
-theorem CoEqualizer.q_is_epi{CC: Cat}{A B: CC.Ob}{f₁ f₂: CC.Hom A B}(E: CoEqualizer f₁ f₂):
+theorem CoEqualizer.q_is_epi{CC: Cat}{A B: CC.Ob}{f₁ f₂: A ⟶ B}(E: CoEqualizer f₁ f₂):
   IsEpi E.q
 := by
   intro O u₁ u₂ Hu

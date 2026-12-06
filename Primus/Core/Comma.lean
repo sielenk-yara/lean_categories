@@ -9,11 +9,11 @@ variable (T: Fun BB CC)
 structure CommaOb: Sort _ where
   A: AA.Ob
   B: BB.Ob
-  h: CC.Hom (S A) (T B)
+  h: S A ⟶ T B
 
 structure CommaHom(X Y: CommaOb S T): Sort _ where
-  f: AA.Hom X.A Y.A
-  g: BB.Hom X.B Y.B
+  f: X.A ⟶ Y.A
+  g: X.B ⟶ Y.B
   comm: Y.h ≪ S.onHom f = T.onHom g ≪ X.h
 
 def commaCat: Cat := {

@@ -23,17 +23,17 @@ def natCat.initial: natCat.InitialOb :=
     }
   }
 
-theorem natCat.is_mono{A B: natCat.Ob}(f: natCat.Hom A B): IsMono f :=
+theorem natCat.is_mono{A B: natCat.Ob}(f: A ⟶ B): IsMono f :=
   λ _ => rfl
 
-def natCat.equalizer{A B: natCat.Ob}(f₁ f₂: natCat.Hom A B): Equalizer f₁ f₂ :=
+def natCat.equalizer{A B: natCat.Ob}(f₁ f₂: A ⟶ B): Equalizer f₁ f₂ :=
   Equalizer.mk f₁ f₂ A 𝟙
     rfl
     (λ m _ => ⟨m, rfl⟩)
     (natCat.is_mono 𝟙)
 
 def natCat.pullback{A₁ A₂ B: natCat.Ob}
-  (f₁: natCat.Hom A₁ B)(f₂: natCat.Hom A₂ B): Pullback f₁ f₂
+  (f₁: A₁ ⟶ B)(f₂: A₂ ⟶ B): Pullback f₁ f₂
 :=
   {
     T := {
@@ -54,7 +54,7 @@ def natCat.pullback{A₁ A₂ B: natCat.Ob}
   }
 
 def natCat.pushout{A B₁ B₂: natCat.Ob}
-  (f₁: natCat.Hom A B₁)(f₂: natCat.Hom A B₂): Pushout f₁ f₂
+  (f₁: A ⟶ B₁)(f₂: A ⟶ B₂): Pushout f₁ f₂
 :=
   {
     I := {

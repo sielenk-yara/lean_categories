@@ -7,7 +7,7 @@ abbrev CoLim{JJ CC: Cat}(F: Fun JJ CC) :=
 
 def CoLim.mk{JJ CC: Cat}(F: Fun JJ CC)
   N π (H1: IsCoCone F (N:=N) π)
-  (u:  ∀{N'} π',    IsCoCone F (N:=N') π'  -> CC.Hom N N')
+  (u:  ∀{N'} π',    IsCoCone F (N:=N') π'  -> (N ⟶ N'))
   (H2: ∀{N'} π' (H: IsCoCone F (N:=N') π') h, (∀ J, h ≪ π J = π' J) ↔ h = u π' H):
   CoLim F
 := {
@@ -18,28 +18,28 @@ def CoLim.mk{JJ CC: Cat}(F: Fun JJ CC)
   }
 }
 
-def CoLim.lift{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, CC.Hom (F J) N')(H: IsCoCone F π'):
-  CC.Hom L.I.N N'
+def CoLim.lift{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, F J ⟶ N')(H: IsCoCone F π'):
+  L.I.N ⟶ N'
 :=
   (L.u (CoConeOb.mk N' π' H)).h
 
-@[simp] theorem CoLim.fac{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, CC.Hom (F J) N')(H: IsCoCone F π'):
+@[simp] theorem CoLim.fac{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, F J ⟶ N')(H: IsCoCone F π'):
   ∀ J, L.lift π' H ≪ L.I.π J = π' J
 :=
   (L.u (CoConeOb.mk N' π' H)).fac
 
-@[ext] theorem CoLim.hom_ext{JJ CC}{F: Fun JJ CC}(L: CoLim F){X}{h₁ h₂: CC.Hom L.I.N X}:
+@[ext] theorem CoLim.hom_ext{JJ CC}{F: Fun JJ CC}(L: CoLim F){X}{h₁ h₂: L.I.N ⟶ X}:
   (∀ J, h₁ ≪ L.I.π J = h₂ ≪ L.I.π J) → h₁ = h₂
 := by
   let FF := coConeCat F
   intro H
-  let A : FF.Ob        := ⟨X, (h₁ ≪ L.I.π ·), λ f => by rw [← CC.assoc, L.I.comm f]⟩
-  let f₁: FF.Hom L.I A := ⟨h₁, λ _ => rfl⟩
-  let f₂: FF.Hom L.I A := ⟨h₂, λ J => (H J).symm⟩
+  let A : FF.Ob    := ⟨X, (h₁ ≪ L.I.π ·), λ f => by rw [← CC.assoc, L.I.comm f]⟩
+  let f₁: L.I ⟶ A := ⟨h₁, λ _ => rfl⟩
+  let f₂: L.I ⟶ A := ⟨h₂, λ J => (H J).symm⟩
 
   exact congrArg CoConeHom.h (Cat.InitialOb.hom_ext L f₁ f₂)
 
-theorem CoLim.lift_unique{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, CC.Hom (F J) N')(H: IsCoCone F π'){h: CC.Hom L.I.N N'}:
+theorem CoLim.lift_unique{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, F J ⟶N')(H: IsCoCone F π'){h: L.I.N ⟶ N'}:
   (∀ J, h ≪ L.I.π J = π' J) ↔ h = L.lift π' H
 := by
   constructor

@@ -16,11 +16,11 @@ variable {CC DD: Cat}
 @[ext]
 structure UnderOb(X: CC.Ob)(G: Fun DD CC): Sort _ where
   B: DD.Ob
-  h: CC.Hom X (G B)
+  h: X ⟶ G B
 
 @[ext]
 structure UnderHom{X: CC.Ob}{G: Fun DD CC}(P Q: UnderOb X G): Sort _ where
-  f: DD.Hom P.B Q.B
+  f: P.B ⟶ Q.B
   comm: G.onHom f ≪ P.h = Q.h
 
 attribute [simp] UnderHom.comm
@@ -40,11 +40,11 @@ def underCat(X: CC.Ob)(G: Fun DD CC): Cat := {
 @[ext]
 structure OverOb(G: Fun DD CC)(X: CC.Ob): Sort _ where
   B: DD.Ob
-  h: CC.Hom (G B) X
+  h: G B ⟶ X
 
 @[ext]
 structure OverHom{G: Fun DD CC}{X: CC.Ob}(P Q: OverOb G X): Sort _ where
-  f: DD.Hom P.B Q.B
+  f: P.B ⟶ Q.B
   comm: Q.h ≪ G.onHom f = P.h
 
 attribute [simp] OverHom.comm
@@ -73,7 +73,7 @@ def overCat(G: Fun DD CC)(X: CC.Ob): Cat := {
 := rfl
 
 @[simp] theorem underCat_compose_f{X: CC.Ob}{G: Fun DD CC}{P Q R: (underCat X G).Ob}
-  (g: (underCat X G).Hom Q R)(f: (underCat X G).Hom P Q):
+  (g: Q ⟶ R)(f: P ⟶ Q):
   ((underCat X G).compose g f).f = g.f ≪ f.f
 := rfl
 
@@ -85,7 +85,7 @@ def overCat(G: Fun DD CC)(X: CC.Ob): Cat := {
 := rfl
 
 @[simp] theorem overCat_compose_f{G: Fun DD CC}{X: CC.Ob}{P Q R: (overCat G X).Ob}
-  (g: (overCat G X).Hom Q R)(f: (overCat G X).Hom P Q):
+  (g: Q ⟶ R)(f: P ⟶ Q):
   ((overCat G X).compose g f).f = g.f ≪ f.f
 := rfl
 
@@ -135,8 +135,8 @@ def isoFun_coneCat_overCat{JJ: Cat}(F: Fun JJ CC):
     onOb A := by
       refine ⟨A.B, λ J => A.h.η J, ?comm⟩
       intros J₁ J₂ f
-      let g₁: CC.Hom A.B _ := F.onHom f ≪ A.h.η J₁
-      let g₂: CC.Hom A.B _ := A.h.η J₂
+      let g₁: A.B ⟶ _ := F.onHom f ≪ A.h.η J₁
+      let g₂: A.B ⟶ _ := A.h.η J₂
       have H1 := A.h.naturality f
       change g₂ ≪ 𝟙 = g₁ at H1
       show g₁ = g₂

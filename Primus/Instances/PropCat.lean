@@ -34,10 +34,10 @@ def propCat.terminal: propCat.TerminalOb := {
   }
 }
 
-theorem propCat.is_mono{A B: propCat.Ob}(f: propCat.Hom A B): IsMono f :=
+theorem propCat.is_mono{A B: propCat.Ob}(f: A ⟶ B): IsMono f :=
   λ _ ↦ rfl
 
-theorem propCat.is_epi{A B: propCat.Ob}(f: propCat.Hom A B): IsEpi f :=
+theorem propCat.is_epi{A B: propCat.Ob}(f: A ⟶ B): IsEpi f :=
   λ _ ↦ rfl
 
 theorem propCat.is_thin: propCat.IsThin :=

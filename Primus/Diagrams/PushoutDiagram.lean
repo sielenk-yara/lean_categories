@@ -56,7 +56,7 @@ def pushoutDiagram: Cat.{1, 1} := {
 
 
 def pushoutFunctor{CC: Cat}{A B₁ B₂: CC.Ob}
-    (f₁: CC.Hom A B₁)(f₂: CC.Hom A B₂): Fun pushoutDiagram CC := {
+    (f₁: A ⟶ B₁)(f₂: A ⟶ B₂): Fun pushoutDiagram CC := {
   onOb X := match X with
     | PushoutOb.A => A
     | PushoutOb.B₁ => B₁
@@ -74,5 +74,5 @@ def pushoutFunctor{CC: Cat}{A B₁ B₂: CC.Ob}
 }
 
 def Pushout{CC: Cat}{A B₁ B₂: CC.Ob}
-    (f₁: CC.Hom A B₁)(f₂: CC.Hom A B₂) :=
+    (f₁: A ⟶ B₁)(f₂: A ⟶ B₂) :=
   CoLim (pushoutFunctor f₁ f₂)
