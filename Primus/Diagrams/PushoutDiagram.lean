@@ -62,9 +62,9 @@ def pushoutFunctor{CC: Cat}{A B₁ B₂: CC.Ob}
     | PushoutOb.B₁ => B₁
     | PushoutOb.B₂ => B₂,
   onHom f := match f with
-    | PushoutHom.idA => CC.id A
-    | PushoutHom.idB₁ => CC.id B₁
-    | PushoutHom.idB₂ => CC.id B₂
+    | PushoutHom.idA => 𝟙
+    | PushoutHom.idB₁ => 𝟙
+    | PushoutHom.idB₂ => 𝟙
     | PushoutHom.f₁ => f₁
     | PushoutHom.f₂ => f₂
   preserves_id{X} := by

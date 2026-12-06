@@ -8,8 +8,8 @@ import Primus.Core.Opposite
 structure IsoFun(CC DD: Cat): Sort _ where
   F : Fun CC DD
   G : Fun DD CC
-  GF_is_id : Fun.compose G F = Fun.id CC
-  FG_is_id : Fun.compose F G = Fun.id DD
+  GF_is_id : G.compose F = Fun.id CC
+  FG_is_id : F.compose G = Fun.id DD
 
 def IsoFun.inverse{CC DD: Cat}:
   IsoFun CC DD -> IsoFun DD CC

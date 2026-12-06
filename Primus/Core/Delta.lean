@@ -5,8 +5,8 @@ import Primus.Core.NatTrans
 
 def delta JJ {CC}(C: CC.Ob): Fun JJ CC := {
   onOb _ := C,
-  onHom _ := CC.id C,
-  preserves_id := Eq.refl (CC.id C),
+  onHom _ := 𝟙,
+  preserves_id := Eq.refl 𝟙,
   preserves_compose := Eq.symm (CC.left_id _)
 }
 

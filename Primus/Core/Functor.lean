@@ -9,7 +9,7 @@ import Primus.Diagrams.One
 structure Fun(CC DD: Cat): Sort _ where
   onOb: CC.Ob -> DD.Ob
   onHom{A B: CC.Ob}: CC.Hom A B -> DD.Hom (onOb A) (onOb B)
-  preserves_id{A: CC.Ob}: onHom (CC.id A) = DD.id (onOb A)
+  preserves_id{A: CC.Ob}: onHom (A:=A) 𝟙 = 𝟙
   preserves_compose{A B C: CC.Ob}{g: CC.Hom B C}{f: CC.Hom A B}:
          onHom (g ≪ f) = onHom g ≪ onHom f
 
@@ -216,7 +216,7 @@ def equivalence_terminal{CC DD}:
       λ D g => ?_
     ⟩
   calc g
-    _ = g ≪ DD.id D
+    _ = g ≪ 𝟙
       := (DD.right_id g).symm
     _ = g ≪ ((iso D).f ≪ (iso D).g)
       := by rw [(iso D).fg_is_id]

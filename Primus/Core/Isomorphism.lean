@@ -68,7 +68,7 @@ theorem Cat.Iso.is_iso{CC: Cat}{A B: CC.Ob}(i: A ≅ B):
 
 
 def id_as_iso{CC: Cat}(A: CC.Ob): A ≅ A :=
-  ⟨CC.id A, CC.id A, CC.left_id _, CC.left_id _⟩
+  ⟨𝟙, 𝟙, CC.left_id _, CC.left_id _⟩
 
 def eq_as_iso{CC: Cat}{A B: CC.Ob}(H: A = B): A ≅ B :=
   match H with
@@ -91,7 +91,7 @@ def Cat.Iso.of_split_epi{CC: Cat}{A B: CC.Ob}(f: A ⟶ B)(g: B ⟶ A):
   rw [Cat.assoc, H1]
   simp only [Cat.right_id, Cat.left_id]
 
-theorem id_is_iso{CC: Cat}(A: CC.Ob): IsIso (CC.id A) :=
+theorem id_is_iso{CC: Cat}(A: CC.Ob): IsIso (A:=A) 𝟙 :=
   (id_as_iso A).is_iso
 
 

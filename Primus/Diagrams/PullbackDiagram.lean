@@ -62,9 +62,9 @@ def pullbackFunctor{CC: Cat}{A₁ A₂ B: CC.Ob}
     | PullbackOb.A₂ => A₂
     | PullbackOb.B => B,
   onHom f := match f with
-    | PullbackHom.idA₁ => CC.id A₁
-    | PullbackHom.idA₂ => CC.id A₂
-    | PullbackHom.idB => CC.id B
+    | PullbackHom.idA₁ => 𝟙
+    | PullbackHom.idA₂ => 𝟙
+    | PullbackHom.idB => 𝟙
     | PullbackHom.f₁ => f₁
     | PullbackHom.f₂ => f₂
   preserves_id{X} := by

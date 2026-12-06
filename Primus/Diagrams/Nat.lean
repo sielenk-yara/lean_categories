@@ -27,10 +27,10 @@ theorem natCat.is_mono{A B: natCat.Ob}(f: natCat.Hom A B): IsMono f :=
   λ _ => rfl
 
 def natCat.equalizer{A B: natCat.Ob}(f₁ f₂: natCat.Hom A B): Equalizer f₁ f₂ :=
-  Equalizer.mk f₁ f₂ A (natCat.id A)
+  Equalizer.mk f₁ f₂ A 𝟙
     rfl
     (λ m _ => ⟨m, rfl⟩)
-    (natCat.is_mono (natCat.id A))
+    (natCat.is_mono 𝟙)
 
 def natCat.pullback{A₁ A₂ B: natCat.Ob}
   (f₁: natCat.Hom A₁ B)(f₂: natCat.Hom A₂ B): Pullback f₁ f₂
