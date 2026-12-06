@@ -101,7 +101,7 @@ theorem sortCat.epi_iff_surjective{A B: sortCat.{m+1}.Ob}(f: A ⟶ B):
 
 
 theorem sortCat.split_epi_to_surjective{A B: sortCat.Ob}(f: A ⟶ B):
-  IsSplitEpi f → Function.Surjective f
+  Nonempty (IsSplitEpi f) → Function.Surjective f
 := by
   intro ⟨g, H1⟩ b
   refine  ⟨g b, ?_⟩
@@ -109,7 +109,7 @@ theorem sortCat.split_epi_to_surjective{A B: sortCat.Ob}(f: A ⟶ B):
   exact (congrFun H1 b)
 
 theorem sortCat.surjective_to_split_epi{A B: sortCat.Ob}(f: A ⟶ B):
-  Function.Surjective f → IsSplitEpi f
+  Function.Surjective f → Nonempty (IsSplitEpi f)
 := by
   intro H1
   refine ⟨λ b => Classical.choose (H1 b), ?_⟩
@@ -117,12 +117,12 @@ theorem sortCat.surjective_to_split_epi{A B: sortCat.Ob}(f: A ⟶ B):
   exact Classical.choose_spec (H1 b)
 
 theorem sortCat.split_epi_iff_surjective{A B: sortCat.Ob}(f: A ⟶ B):
-  IsSplitEpi f ↔ Function.Surjective f
+  Nonempty (IsSplitEpi f) ↔ Function.Surjective f
 :=
   ⟨split_epi_to_surjective f, surjective_to_split_epi f⟩
 
 theorem sortCat.epi_to_split_epi.{m}{A B: sortCat.{m+1}.Ob}(f: A ⟶ B):
-  IsEpi f → IsSplitEpi f
+  IsEpi f → Nonempty (IsSplitEpi f)
 := by
   intro H
   apply surjective_to_split_epi f

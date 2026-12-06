@@ -50,7 +50,9 @@ def Cat.TerminalOb.iso{CC: Cat}(A B: CC.TerminalOb):
   A.T ≅ B.T
 := {
   f := B.u A
-  g := A.u B
-  gf_is_id := A.hom_ext _ _
-  fg_is_id := B.hom_ext _ _
+  isIso := {
+    inverse := A.u B
+    inverse_f := A.hom_ext _ _
+    f_inverse := B.hom_ext _ _
+  }
 }

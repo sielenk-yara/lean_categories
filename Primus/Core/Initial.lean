@@ -50,7 +50,9 @@ def Cat.InitialOb.iso{CC: Cat}(A B: CC.InitialOb):
   A.I ≅ B.I
 := {
   f := A.u B
-  g := B.u A
-  gf_is_id := A.hom_ext _ _
-  fg_is_id := B.hom_ext _ _
+  isIso := {
+    inverse := B.u A
+    inverse_f := A.hom_ext _ _
+    f_inverse := B.hom_ext _ _
+  }
 }

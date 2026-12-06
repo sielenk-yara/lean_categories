@@ -58,17 +58,13 @@ section MorphismProperties
   def IsEpi: Prop :=
     ∀{X: CC.Ob}{g1 g2: B ⟶ X}, g1 ≪ f = g2 ≪ f → g1 = g2
 
-  def inverse(g: B ⟶ A): Prop :=
-    g ≪ f = 𝟙 ∧ f ≪ g = 𝟙
+  structure IsSplitMono: Sort _ where
+    retraction: B ⟶ A
+    retraction_f: retraction ≪ f = 𝟙
 
-  def IsSplitMono: Prop :=
-    ∃(g: B ⟶ A), g ≪ f = 𝟙
-
-  def IsSplitEpi: Prop :=
-    ∃(g: B ⟶ A), f ≪ g = 𝟙
-
-  def IsIso: Prop :=
-    ∃(g: B ⟶ A), inverse f g
+  structure IsSplitEpi: Sort _ where
+    sect: B ⟶ A
+    f_sect: f ≪ sect = 𝟙
 
 
   theorem split_mono_to_mono: IsSplitMono f → IsMono f
@@ -80,11 +76,5 @@ section MorphismProperties
   := by
     intro ⟨g, H1⟩ X g1 g2 H2
     rw [←CC.right_id g1, ←CC.right_id g2, ←H1, Cat.assoc, Cat.assoc, H2]
-
-  theorem iso_to_isomorphic: IsIso f → Isomorphic A B
-  := by
-    intro ⟨g, ⟨H1, H2⟩⟩
-    exists f
-    exists g
 
 end MorphismProperties

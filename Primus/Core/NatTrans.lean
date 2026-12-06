@@ -77,9 +77,11 @@ def functorCat(CC DD: Cat): Cat := {
 
 def NaturalIso.toIso{CC DD: Cat}{F G: Fun CC DD}(n: NaturalIso F G): (functorCat CC DD).Iso F G := {
   f := ⟨λ A => (n.η A).f, n.naturality⟩
-  g := ⟨λ A => (n.η A).g, n.inverse.naturality⟩
-  gf_is_id := by apply NaturalTransformation.ext; funext A; exact (n.η A).gf_is_id
-  fg_is_id := by apply NaturalTransformation.ext; funext A; exact (n.η A).fg_is_id
+  isIso := {
+    inverse := ⟨λ A => (n.η A).g, n.inverse.naturality⟩
+    inverse_f := by apply NaturalTransformation.ext; funext A; exact (n.η A).gf_is_id
+    f_inverse := by apply NaturalTransformation.ext; funext A; exact (n.η A).fg_is_id
+  }
 }
 
 def NaturalIso.ofIso{CC DD: Cat}{F G: Fun CC DD}(i: (functorCat CC DD).Iso F G): NaturalIso F G := {
