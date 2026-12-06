@@ -83,11 +83,11 @@ theorem yonedaEmbedding.is_faithful(CC: Cat):
   simp only [Cat.yonedaEmbedding, Cat.right_id, ye, nt₁, nt₂] at H2
   assumption
 
-theorem yonedaEmbedding.is_full(CC: Cat):
-  CC.yonedaEmbedding.IsFullProp
+def yonedaEmbedding.is_full(CC: Cat):
+  CC.yonedaEmbedding.IsFull
 := by
+  refine Fun.IsFull.mk (·.η _ 𝟙) ?_
   intros X Y nt
-  refine ⟨nt.η X 𝟙, ?_⟩
   simp only [Cat.yonedaEmbedding]
   congr
   funext Z f
@@ -98,9 +98,8 @@ theorem yonedaEmbedding.is_full(CC: Cat):
   simp only [Cat.left_id]
   eq_refl
 
-theorem yonedaEmbedding.is_fullyFaithful(CC: Cat):
+def yonedaEmbedding.is_fullyFaithful(CC: Cat):
   CC.yonedaEmbedding.IsFullyFaithful
 := by
-  and_intros
-  . apply yonedaEmbedding.is_full
-  . apply yonedaEmbedding.is_faithful
+  refine ⟨yonedaEmbedding.is_full CC, ?_⟩
+  apply yonedaEmbedding.is_faithful

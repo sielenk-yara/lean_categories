@@ -69,24 +69,22 @@ section FunctorProperties
   def Fun.IsFaithful: Prop :=
     ∀{A B: CC.Ob}, Function.Injective (@F.onHom A B)
 
-  def Fun.IsFullProp: Prop :=
-    ∀{A B: CC.Ob}, Function.Surjective (@F.onHom A B)
-
-  def Fun.IsFullyFaithful: Prop :=
-    IsFullProp F ∧ IsFaithful F
-
   structure Fun.IsFull where
     preimage{A B}: (F A ⟶ F B) → (A ⟶ B)
     map_preimage{A B}(g: F A  ⟶ F B): F.onHom (preimage g) = g
+
+  structure Fun.IsFullyFaithful where
+    full: IsFull F
+    failthful: IsFaithful F
 
   structure Fun.IsEssentiallySurjective where
     pre: DD.Ob → CC.Ob
     iso D: F (pre D) ≅ D
 
   structure Fun.IsEquivalence where
-    isfull               : F.IsFull
-    faithful             : F.IsFaithful
-    essentiallySurjective: F.IsEssentiallySurjective
+    full                 : F.IsFull
+    Faithful             : F.IsFaithful
+    EssentiallySurjective: F.IsEssentiallySurjective
 
 end FunctorProperties
 
@@ -194,15 +192,15 @@ theorem faithful_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
   apply H2
   apply H3
 
-theorem full_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
-  F.IsFullProp → G.IsFullProp → (categoryCat.compose G F).IsFullProp
+def full_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
+  F.IsFull → G.IsFull → (categoryCat.compose G F).IsFull
 := by
-  intro H1 H2 A B g
-  let ⟨a, H3⟩ := (H2 g)
-  let ⟨b, H4⟩ := (H1 a)
-  exists b
-  rw [←H3, ←H4]
-  rfl
+  intro ⟨pre₁, H₁⟩ ⟨pre₂, H₂⟩
+  refine Fun.IsFull.mk (λ{A C} f => pre₁ (pre₂ f)) ?_
+  intros A B g
+  show G.onHom _ = _
+  rw [H₁ _]
+  exact H₂ _
 
 
 def equivalence_terminal{CC DD}:
