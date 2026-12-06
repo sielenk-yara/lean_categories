@@ -1,40 +1,43 @@
 import Primus.Core.Category
 import Primus.Core.Isomorphism
 
+variable {CC: Cat}
 
-structure IsInitial{CC: Cat}(I: CC.Ob): Sort _ where
+@[ext]
+structure IsInitial(I: CC.Ob): Sort _ where
   u X: I ⟶ X
-  unique X g: g = u X
+  unique{X} g: g = u X
 
-instance{CC: Cat}{I: CC.Ob}: Subsingleton (IsInitial I) where
+instance{I: CC.Ob}: Subsingleton (IsInitial I) where
   allEq H₁ H₂ := by
     let ⟨u₁, _⟩ := H₁
     let ⟨u₂, H⟩ := H₂
-    congr
-    funext X
-    apply H
+    ext X
+    exact H _
 
 structure Cat.InitialOb(CC: Cat): Sort _ where
   I: CC.Ob
   isInitial: IsInitial I
 
-abbrev Cat.InitialOb.u{CC: Cat}(I: CC.InitialOb) :=
+variable (I: CC.InitialOb)
+
+abbrev Cat.InitialOb.u: ∀ X, I.I ⟶ X :=
   I.isInitial.u
 
-abbrev Cat.InitialOb.unique{CC: Cat}(I: CC.InitialOb) :=
-  I.isInitial.unique
+abbrev Cat.InitialOb.unique{X} g: g = I.u X :=
+  I.isInitial.unique g
 
 attribute [coe] Cat.InitialOb.I
-instance{CC}: Coe (Cat.InitialOb CC) CC.Ob where
+instance: Coe CC.InitialOb CC.Ob where
   coe i := i.I
 
-theorem Cat.InitialOb.hom_ext{CC: Cat}(I: CC.InitialOb){X: CC.Ob}
+theorem Cat.InitialOb.hom_ext{X: CC.Ob}
   (f₁ f₂: I ⟶ X): f₁ = f₂
 :=
-  Eq.trans (I.unique X f₁) (Eq.symm (I.unique X f₂))
+  Eq.trans (I.unique f₁) (Eq.symm (I.unique f₂))
 
 @[ext]
-theorem Cat.InitialOb.ext{CC: Cat}{A B: CC.InitialOb}:
+theorem Cat.InitialOb.ext{A B: CC.InitialOb}:
   A.I = B.I → A = B
 := by
   let ⟨I, Ha⟩ := A
@@ -45,7 +48,7 @@ theorem Cat.InitialOb.ext{CC: Cat}{A B: CC.InitialOb}:
   . assumption
   . exact Subsingleton.helim (congrArg IsInitial H) Ha Hb
 
-def Cat.InitialOb.iso{CC: Cat}(A B: CC.InitialOb):
+def Cat.InitialOb.iso(A B: CC.InitialOb):
   A.I ≅ B.I
 := {
   f := A.u B

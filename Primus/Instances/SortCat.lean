@@ -19,16 +19,16 @@ def sortCat.{m}: Cat.{m+1, m} := {
 def sortCat.initial: sortCat.InitialOb := {
   I         := PEmpty
   isInitial := {
-    u _        := PEmpty.elim
-    unique _ _ := funext (nomatch ·)
+    u _      := PEmpty.elim
+    unique _ := funext (nomatch ·)
   }
 }
 
 def sortCat.terminal: sortCat.TerminalOb := {
   T := PUnit
   isTerminal := {
-    u _ := λ _ => PUnit.unit
-    unique _ g := funext (match g · with | _ => rfl)
+    u _      := λ _ => PUnit.unit
+    unique g := funext (match g · with | _ => rfl)
   }
 }
 
@@ -201,7 +201,7 @@ by
           | PullbackOb.A₂ => rfl
           | PullbackOb.B => X.comm PullbackHom.f₁
       }
-      unique X g := ?unique
+      unique g := ?unique
     }
   }
   · case unique =>
@@ -235,7 +235,7 @@ def sortCat.lim{JJ: Cat}(F: Fun JJ sortCat): Lim F :=
         ⟩
         fac J := rfl
       }
-      unique X := by
+      unique{X} := by
         intro ⟨h', fac'⟩
         congr
         funext x

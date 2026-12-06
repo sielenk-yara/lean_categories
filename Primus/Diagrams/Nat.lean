@@ -19,7 +19,7 @@ def natCat.initial: natCat.InitialOb :=
     I := Nat.zero
     isInitial := {
       u := Nat.zero_le
-      unique _ _ := rfl
+      unique _ := rfl
     }
   }
 
@@ -49,7 +49,7 @@ def natCat.pullback{A₁ A₂ B: natCat.Ob}
         h := Nat.le_min.2 (And.intro (X.π PullbackOb.A₁) (X.π PullbackOb.A₂))
         fac _ := rfl
       }
-      unique _ _ := rfl
+      unique _ := rfl
     }
   }
 
@@ -70,6 +70,6 @@ def natCat.pushout{A B₁ B₂: natCat.Ob}
         h := Nat.max_le.2 (And.intro (X.π PushoutOb.B₁) (X.π PushoutOb.B₂))
         fac _ := rfl
       }
-      unique _ _ := rfl
+      unique _ := rfl
     }
   }

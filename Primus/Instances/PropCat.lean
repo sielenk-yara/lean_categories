@@ -20,7 +20,7 @@ def propCat.initial: propCat.InitialOb := {
   I := False
   isInitial := {
     u X := False.elim
-    unique X g := by
+    unique g := by
       funext x
       exact x.elim
   }
@@ -30,7 +30,7 @@ def propCat.terminal: propCat.TerminalOb := {
   T := True
   isTerminal := {
     u _ _ := True.intro
-    unique _ _ := rfl
+    unique _ := rfl
   }
 }
 
@@ -54,7 +54,7 @@ def propCat.lim{JJ: Cat}(F: Fun JJ propCat): Lim F := {
       h n J := X.π J n
       fac _ := rfl
     }
-    unique _ _ := rfl
+    unique _ := rfl
   }
 }
 
@@ -69,6 +69,6 @@ def propCat.coLim{JJ: Cat}(F: Fun JJ propCat): CoLim F := {
       h := λ ⟨J, n⟩ ↦ X.π J n
       fac _ := rfl
     }
-    unique _ _ := rfl
+    unique _ := rfl
   }
 }

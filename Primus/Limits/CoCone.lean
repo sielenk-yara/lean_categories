@@ -2,13 +2,13 @@ import Primus.Core.Category
 import Primus.Core.Functor
 
 
-variable {JJ CC: Cat}
+variable {JJ CC: Cat}(F: Fun JJ CC)
 
-abbrev IsCoCone(F: Fun JJ CC){N}(π: ∀J, F J ⟶ N): Prop :=
+abbrev IsCoCone{N}(π: ∀J, F J ⟶ N): Prop :=
   ∀{J₁ J₂}(f: J₁ ⟶ J₂), π J₂ ≪ F.onHom f = π J₁
 
 @[ext]
-structure CoConeOb(F: Fun JJ CC): Sort _ where
+structure CoConeOb: Sort _ where
   N: CC.Ob
   π J : F J ⟶ N
   comm: IsCoCone F π
@@ -17,14 +17,14 @@ attribute [simp] CoConeOb.comm
 
 
 @[ext]
-structure CoConeHom{F}(X Y: @CoConeOb JJ CC F): Sort _ where
+structure CoConeHom{F: Fun JJ CC}(X Y: CoConeOb F): Sort _ where
   h: X.N ⟶ Y.N
   fac J: h ≪ (X.π J) = Y.π J
 
 attribute [simp] CoConeHom.fac
 
 
-def coConeCat(F: Fun JJ CC): Cat := {
+def coConeCat: Cat := {
   Ob := CoConeOb F,
   Hom := CoConeHom,
   id X := ⟨𝟙, by

@@ -118,7 +118,7 @@ def Equalizer.mk{CC: Cat}{A B: CC.Ob}(f₁ f₂: A ⟶ B)
                 rw [CC.assoc]
         }
 
-      unique X g := by
+      unique{X} g := by
         let ⟨h, Hh⟩ := H2' X
         apply ConeHom.ext
         show g.h = h
@@ -198,7 +198,7 @@ def CoEqualizer.mk{CC: Cat}{A B: CC.Ob}(f₁ f₂: A ⟶ B)
             | EqualizerOb.B => Hh
         }
 
-      unique X g := by
+      unique{X} g := by
         let ⟨h, Hh⟩ := H2' X
         apply CoConeHom.ext
         show g.h = h

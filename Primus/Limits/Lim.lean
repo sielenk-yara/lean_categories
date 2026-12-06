@@ -1,11 +1,12 @@
 import Primus.Core.Category
 import Primus.Limits.Cone
 
+variable {JJ CC: Cat}(F: Fun JJ CC)
 
-abbrev Lim{JJ CC: Cat}(F: Fun JJ CC) :=
-  (coneCat F).TerminalOb
+abbrev IsLim(L: (coneCat F).Ob) := IsTerminal L
+abbrev Lim := (coneCat F).TerminalOb
 
-def Lim.mk{JJ CC: Cat}(F: Fun JJ CC)
+def Lim.mk
   N π (H1: IsCone F (N:=N) π)
   (u:  ∀{N'} π',    IsCone F (N:=N') π'  → (N' ⟶ N))
   (H2: ∀{N'} π' (H: IsCone F (N:=N') π') h, (∀ J, π J ≪ h = π' J) ↔ h = u π' H):
@@ -13,22 +14,15 @@ def Lim.mk{JJ CC: Cat}(F: Fun JJ CC)
 := {
   T          := ⟨N, π, H1⟩
   isTerminal := {
-    u X        := ⟨u X.π X.comm, (H2 X.π X.comm _).2 rfl⟩
-    unique X g := ConeHom.ext ((H2 X.π X.comm g.h).1 g.fac)
+    u X         := ⟨u X.π X.comm, (H2 X.π X.comm _).2 rfl⟩
+    unique{X} g := ConeHom.ext ((H2 X.π X.comm g.h).1 g.fac)
   }
 }
 
-def Lim.lift{JJ CC}{F: Fun JJ CC}(L: Lim F){N'}(π': ∀ J, N' ⟶ F J)(H: IsCone F π'):
-  N' ⟶ L.T.N
-:=
-  (L.u (ConeOb.mk N' π' H)).h
+variable {F: Fun JJ CC}(L: Lim F)
 
-@[simp] theorem Lim.fac{JJ CC}{F: Fun JJ CC}(L: Lim F){N'}(π': ∀ J, N' ⟶ F J)(H: IsCone F π'):
-  ∀ J, L.T.π J ≪ L.lift π' H = π' J
-:=
-  (L.u (ConeOb.mk N' π' H)).fac
-
-@[ext] theorem Lim.hom_ext{JJ CC}{F: Fun JJ CC}(L: Lim F){X}{h₁ h₂: X ⟶ L.T.N}:
+@[ext]
+theorem Lim.hom_ext{X}{h₁ h₂: X ⟶ L.T.N}:
   (∀ J, L.T.π J ≪ h₁ = L.T.π J ≪ h₂) → h₁ = h₂
 := by
   let FF := coneCat F
@@ -39,7 +33,16 @@ def Lim.lift{JJ CC}{F: Fun JJ CC}(L: Lim F){N'}(π': ∀ J, N' ⟶ F J)(H: IsCon
 
   exact congrArg ConeHom.h (Cat.TerminalOb.hom_ext L f₁ f₂)
 
-theorem Lim.lift_unique{JJ CC}{F: Fun JJ CC}(L: Lim F){N'}(π': ∀ J, N' ⟶ F J)(H: IsCone F π'){h: N' ⟶ L.T.N}:
+variable{N'}(π': ∀ J, N' ⟶ F J)(H: IsCone F π')
+
+def Lim.lift: N' ⟶ L.T.N :=
+  (L.u (ConeOb.mk N' π' H)).h
+
+@[simp]
+theorem Lim.fac: ∀ J, L.T.π J ≪ L.lift π' H = π' J :=
+  (L.u (ConeOb.mk N' π' H)).fac
+
+theorem Lim.lift_unique{h: N' ⟶ L.T.N}:
   (∀ J, L.T.π J ≪ h = π' J) ↔ h = L.lift π' H
 := by
   constructor

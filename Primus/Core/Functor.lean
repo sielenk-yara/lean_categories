@@ -164,7 +164,7 @@ def categoryCat.terminal: categoryCat.TerminalOb := {
       preserves_id := rfl
       preserves_compose := rfl
     }
-    unique {CC} F := by
+    unique{CC} F := by
       congr
   }
 }
@@ -213,7 +213,7 @@ def equivalence_terminal{CC DD}:
   refine ⟨
       F T.T,
       λ D => F.onHom (T.u (onOb D)) ≪ (iso D).g,
-      λ D g => ?_
+      λ{D} g => ?_
     ⟩
   calc g
     _ = g ≪ 𝟙
@@ -225,4 +225,4 @@ def equivalence_terminal{CC DD}:
     _ = F.onHom (preHom (g ≪ (iso D).f)) ≪ (iso D).g
       := by rw [H1]
     _ = F.onHom (T.u (onOb D)) ≪ (iso D).g
-      := by rw [T.unique (onOb D) (preHom _)]
+      := by rw [T.unique (preHom _)]

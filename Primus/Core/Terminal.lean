@@ -1,40 +1,43 @@
 import Primus.Core.Category
 import Primus.Core.Isomorphism
 
+variable {CC: Cat}
 
-structure IsTerminal{CC: Cat}(T: CC.Ob): Sort _ where
+@[ext]
+structure IsTerminal(T: CC.Ob): Sort _ where
   u X: X ⟶ T
-  unique X g: g = u X
+  unique{X} g: g = u X
 
-instance{CC: Cat}{T: CC.Ob}: Subsingleton (IsTerminal T) where
+instance{T: CC.Ob}: Subsingleton (IsTerminal T) where
   allEq H₁ H₂ := by
     let ⟨u₁, _⟩ := H₁
     let ⟨u₂, H⟩ := H₂
-    congr
-    funext X
-    apply H
+    ext X
+    exact H _
 
 structure Cat.TerminalOb(CC: Cat): Sort _ where
   T: CC.Ob
   isTerminal: IsTerminal T
 
-abbrev Cat.TerminalOb.u{CC: Cat}(T: CC.TerminalOb) :=
+variable (T: CC.TerminalOb)
+
+abbrev Cat.TerminalOb.u: ∀ X, X ⟶ T.T :=
   T.isTerminal.u
 
-abbrev Cat.TerminalOb.unique{CC: Cat}(T: CC.TerminalOb) :=
-  T.isTerminal.unique
+abbrev Cat.TerminalOb.unique{X} g: g = T.u X :=
+  T.isTerminal.unique g
 
 attribute [coe] Cat.TerminalOb.T
-instance{CC}: Coe (Cat.TerminalOb CC) CC.Ob where
+instance: Coe CC.TerminalOb CC.Ob where
   coe t := t.T
 
-theorem Cat.TerminalOb.hom_ext{CC: Cat}(T: CC.TerminalOb){X: CC.Ob}
+theorem Cat.TerminalOb.hom_ext{X: CC.Ob}
   (f₁ f₂: X ⟶ T): f₁ = f₂
 :=
-  Eq.trans (T.unique X f₁) (Eq.symm (T.unique X f₂))
+  Eq.trans (T.unique f₁) (Eq.symm (T.unique f₂))
 
 @[ext]
-theorem Cat.TerminalOb.ext{CC: Cat}{A B: CC.TerminalOb}:
+theorem Cat.TerminalOb.ext{A B: CC.TerminalOb}:
   A.T = B.T → A = B
 := by
   let ⟨T, Ha⟩ := A
@@ -45,7 +48,7 @@ theorem Cat.TerminalOb.ext{CC: Cat}{A B: CC.TerminalOb}:
   · assumption
   · exact Subsingleton.helim (congrArg IsTerminal H) Ha Hb
 
-def Cat.TerminalOb.iso{CC: Cat}(A B: CC.TerminalOb):
+def Cat.TerminalOb.iso(A B: CC.TerminalOb):
   A.T ≅ B.T
 := {
   f := B.u A
