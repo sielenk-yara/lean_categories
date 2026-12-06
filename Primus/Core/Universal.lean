@@ -91,10 +91,10 @@ def overCat(G: Fun DD CC)(X: CC.Ob): Cat := {
 
 
 abbrev UniversalMorphism(X: CC.Ob)(G: Fun DD CC) :=
-  InitialObject (underCat X G)
+  (underCat X G).InitialOb
 
 abbrev CoUniversalMorphism(G: Fun DD CC)(X: CC.Ob) :=
-  TerminalObject (overCat G X)
+  (overCat G X).TerminalOb
 
 abbrev Lim'{JJ: Cat}(F: Fun JJ CC) :=
   CoUniversalMorphism (deltaFun JJ CC) F

@@ -3,7 +3,7 @@ import Primus.Limits.CoCone
 
 
 abbrev CoLim{JJ CC: Cat}(F: Fun JJ CC) :=
-  InitialObject (coConeCat F)
+  (coConeCat F).InitialOb
 
 def CoLim.mk{JJ CC: Cat}(F: Fun JJ CC)
   N π (H1: IsCoCone F (N:=N) π)
@@ -37,7 +37,7 @@ def CoLim.lift{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, CC.Hom (F J) N')
   let f₁: FF.Hom L.I A := ⟨h₁, λ _ => rfl⟩
   let f₂: FF.Hom L.I A := ⟨h₂, λ J => (H J).symm⟩
 
-  exact congrArg CoConeHom.h (InitialObject.hom_ext L f₁ f₂)
+  exact congrArg CoConeHom.h (Cat.InitialOb.hom_ext L f₁ f₂)
 
 theorem CoLim.lift_unique{JJ CC}{F: Fun JJ CC}(L: CoLim F){N'}(π': ∀ J, CC.Hom (F J) N')(H: IsCoCone F π'){h: CC.Hom L.I.N N'}:
   (∀ J, h ≪ L.I.π J = π' J) ↔ h = L.lift π' H

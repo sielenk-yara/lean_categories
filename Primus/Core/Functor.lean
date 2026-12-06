@@ -160,7 +160,7 @@ def categoryCat.{m, n} : Cat.{(max m n) + 1, max 1 (max m n)} := {
   assoc := Fun.assoc
 }
 
-def categoryCat.terminal: TerminalObject categoryCat := {
+def categoryCat.terminal: categoryCat.TerminalOb := {
   T := one
   isTerminal := {
     u X := {
@@ -174,7 +174,7 @@ def categoryCat.terminal: TerminalObject categoryCat := {
   }
 }
 
-def categoryCat.initial: InitialObject categoryCat := {
+def categoryCat.initial: categoryCat.InitialOb := {
   I := zero
   isInitial := {
     u X := {
@@ -216,7 +216,7 @@ def equivalent(CC DD: Cat): Prop :=
 
 
 def equivalence_terminal{CC DD}:
-    Equivalent CC DD -> TerminalObject CC -> TerminalObject DD
+    Equivalent CC DD -> CC.TerminalOb -> DD.TerminalOb
 := by
   intro ⟨F, ⟨⟨preHom, H1⟩, _, ⟨onOb, iso⟩⟩⟩ T
 

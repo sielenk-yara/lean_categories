@@ -3,7 +3,7 @@ import Primus.Limits.Cone
 
 
 abbrev Lim{JJ CC: Cat}(F: Fun JJ CC) :=
-  TerminalObject (coneCat F)
+  (coneCat F).TerminalOb
 
 def Lim.mk{JJ CC: Cat}(F: Fun JJ CC)
   N π (H1: IsCone F (N:=N) π)
@@ -37,7 +37,7 @@ def Lim.lift{JJ CC}{F: Fun JJ CC}(L: Lim F){N'}(π': ∀ J, CC.Hom N' (F J))(H: 
   let f₁: FF.Hom A L.T := ⟨h₁, λ _ => rfl⟩
   let f₂: FF.Hom A L.T := ⟨h₂, λ J => (H J).symm⟩
 
-  exact congrArg ConeHom.h (TerminalObject.hom_ext L f₁ f₂)
+  exact congrArg ConeHom.h (Cat.TerminalOb.hom_ext L f₁ f₂)
 
 theorem Lim.lift_unique{JJ CC}{F: Fun JJ CC}(L: Lim F){N'}(π': ∀ J, CC.Hom N' (F J))(H: IsCone F π'){h: CC.Hom N' L.T.N}:
   (∀ J, L.T.π J ≪ h = π' J) ↔ h = L.lift π' H

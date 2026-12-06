@@ -14,27 +14,27 @@ instance{CC: Cat}{I: CC.Ob}: Subsingleton (IsInitial I) where
     funext X
     apply H
 
-structure InitialObject(CC: Cat): Sort _ where
+structure Cat.InitialOb(CC: Cat): Sort _ where
   I: CC.Ob
   isInitial: IsInitial I
 
-abbrev InitialObject.u{CC: Cat}(I: InitialObject CC) :=
+abbrev Cat.InitialOb.u{CC: Cat}(I: CC.InitialOb) :=
   I.isInitial.u
 
-abbrev InitialObject.unique{CC: Cat}(I: InitialObject CC) :=
+abbrev Cat.InitialOb.unique{CC: Cat}(I: CC.InitialOb) :=
   I.isInitial.unique
 
-attribute [coe] InitialObject.I
-instance{CC}: Coe (InitialObject CC) CC.Ob where
+attribute [coe] Cat.InitialOb.I
+instance{CC}: Coe (Cat.InitialOb CC) CC.Ob where
   coe i := i.I
 
-theorem InitialObject.hom_ext{CC: Cat}(I: InitialObject CC){X: CC.Ob}
+theorem Cat.InitialOb.hom_ext{CC: Cat}(I: CC.InitialOb){X: CC.Ob}
   (f₁ f₂: I ⟶ X): f₁ = f₂
 :=
   Eq.trans (I.unique X f₁) (Eq.symm (I.unique X f₂))
 
 @[ext]
-theorem InitialObject.ext{CC: Cat}{A B: InitialObject CC}:
+theorem Cat.InitialOb.ext{CC: Cat}{A B: CC.InitialOb}:
   A.I = B.I → A = B
 := by
   let ⟨I, Ha⟩ := A
@@ -46,7 +46,7 @@ theorem InitialObject.ext{CC: Cat}{A B: InitialObject CC}:
   . subst H
     apply Subsingleton.helim rfl
 
-def InitialObject.iso{CC: Cat}(A B: InitialObject CC):
+def Cat.InitialOb.iso{CC: Cat}(A B: CC.InitialOb):
   A.I ≅ B.I
 := {
   f := A.u B

@@ -14,27 +14,27 @@ instance{CC: Cat}{T: CC.Ob}: Subsingleton (IsTerminal T) where
     funext X
     apply H
 
-structure TerminalObject(CC: Cat): Sort _ where
+structure Cat.TerminalOb(CC: Cat): Sort _ where
   T: CC.Ob
   isTerminal: IsTerminal T
 
-abbrev TerminalObject.u{CC: Cat}(T: TerminalObject CC) :=
+abbrev Cat.TerminalOb.u{CC: Cat}(T: CC.TerminalOb) :=
   T.isTerminal.u
 
-abbrev TerminalObject.unique{CC: Cat}(T: TerminalObject CC) :=
+abbrev Cat.TerminalOb.unique{CC: Cat}(T: CC.TerminalOb) :=
   T.isTerminal.unique
 
-attribute [coe] TerminalObject.T
-instance{CC}: Coe (TerminalObject CC) CC.Ob where
+attribute [coe] Cat.TerminalOb.T
+instance{CC}: Coe (Cat.TerminalOb CC) CC.Ob where
   coe t := t.T
 
-theorem TerminalObject.hom_ext{CC: Cat}(T: TerminalObject CC){X: CC.Ob}
+theorem Cat.TerminalOb.hom_ext{CC: Cat}(T: CC.TerminalOb){X: CC.Ob}
   (f₁ f₂: X ⟶ T): f₁ = f₂
 :=
   Eq.trans (T.unique X f₁) (Eq.symm (T.unique X f₂))
 
 @[ext]
-theorem TerminalObject.ext{CC: Cat}{A B: TerminalObject CC}:
+theorem Cat.TerminalOb.ext{CC: Cat}{A B: CC.TerminalOb}:
   A.T = B.T → A = B
 := by
   let ⟨T, ha, Ha⟩ := A
@@ -46,7 +46,7 @@ theorem TerminalObject.ext{CC: Cat}{A B: TerminalObject CC}:
   · subst H
     apply Subsingleton.helim rfl
 
-def TerminalObject.iso{CC: Cat}(A B: TerminalObject CC):
+def Cat.TerminalOb.iso{CC: Cat}(A B: CC.TerminalOb):
   A.T ≅ B.T
 := {
   f := B.u A

@@ -16,7 +16,7 @@ def sortCat.{m}: Cat.{m+1, m} := {
   assoc _ _ _ := rfl
 }
 
-def sortCat.initial: InitialObject sortCat := {
+def sortCat.initial: sortCat.InitialOb := {
   I         := PEmpty
   isInitial := {
     u _        := PEmpty.elim
@@ -24,7 +24,7 @@ def sortCat.initial: InitialObject sortCat := {
   }
 }
 
-def sortCat.terminal: TerminalObject sortCat := {
+def sortCat.terminal: sortCat.TerminalOb := {
   T := PUnit
   isTerminal := {
     u _ := λ _ => PUnit.unit

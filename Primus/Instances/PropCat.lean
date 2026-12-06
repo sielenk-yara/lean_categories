@@ -16,7 +16,7 @@ def propCat: Cat.{1, 0} := {
   assoc _ _ _ := rfl
 }
 
-def propCat.initial: InitialObject propCat := {
+def propCat.initial: propCat.InitialOb := {
   I := False
   isInitial := {
     u X := False.elim
@@ -26,7 +26,7 @@ def propCat.initial: InitialObject propCat := {
   }
 }
 
-def propCat.terminal: TerminalObject propCat := {
+def propCat.terminal: propCat.TerminalOb := {
   T := True
   isTerminal := {
     u _ _ := True.intro

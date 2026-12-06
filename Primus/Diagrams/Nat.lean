@@ -14,7 +14,7 @@ def natCat: Cat.{1, 0} := {
   assoc _ _ _ := rfl
 }
 
-def natCat.initial: InitialObject natCat :=
+def natCat.initial: natCat.InitialOb :=
   {
     I := Nat.zero
     isInitial := {
