@@ -71,11 +71,11 @@ section FunctorProperties
 
   structure Fun.IsFull where
     preimage{A B}: (F A ⟶ F B) → (A ⟶ B)
-    map_preimage{A B}(g: F A  ⟶ F B): F.onHom (preimage g) = g
+    map_preimage{A B}(g: F A ⟶ F B): F.onHom (preimage g) = g
 
   structure Fun.IsFullyFaithful where
     full: IsFull F
-    failthful: IsFaithful F
+    faithful: IsFaithful F
 
   structure Fun.IsEssentiallySurjective where
     pre: DD.Ob → CC.Ob
@@ -83,28 +83,28 @@ section FunctorProperties
 
   structure Fun.IsEquivalence where
     full                 : F.IsFull
-    Faithful             : F.IsFaithful
-    EssentiallySurjective: F.IsEssentiallySurjective
+    faithful             : F.IsFaithful
+    essentiallySurjective: F.IsEssentiallySurjective
 
 end FunctorProperties
 
 structure Equivalent(CC DD: Cat) where
   E: Fun CC DD
-  is_equivalence: E.IsEquivalence
+  equivalence: E.IsEquivalence
 
 
 def Fun.id.{m, n}(AA: Cat.{m, n}): Fun.{m, n, m, n} AA AA := {
-    onOb A := A
-    onHom f:= f
-    preserves_id{A} := by simp only
-    preserves_compose := by simp only [implies_true]
+  onOb A := A
+  onHom f:= f
+  preserves_id{A} := by simp only
+  preserves_compose := by simp only [implies_true]
 }
 
 def Fun.compose{AA BB CC: Cat}(G: Fun BB CC)(F: Fun AA BB): Fun AA CC := {
-    onOb A := G (F A),
-    onHom f := G.onHom (F.onHom f),
-    preserves_id := by simp,
-    preserves_compose := by simp
+  onOb A := G (F A),
+  onHom f := G.onHom (F.onHom f),
+  preserves_id := by simp only [preserves_id, implies_true],
+  preserves_compose := by simp only [preserves_compose, implies_true]
 }
 
 theorem Fun.left_id{CC DD: Cat}(F: Fun CC DD):
