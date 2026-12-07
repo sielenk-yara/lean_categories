@@ -14,18 +14,18 @@ variable {CC DD: Cat}
 
 
 @[ext]
-structure UnderOb(X: CC.Ob)(G: Fun DD CC): Sort _ where
+structure UnderOb(X: CC.Ob)(G: DD ⥤ CC): Sort _ where
   B: DD.Ob
   h: X ⟶ G B
 
 @[ext]
-structure UnderHom{X: CC.Ob}{G: Fun DD CC}(P Q: UnderOb X G): Sort _ where
+structure UnderHom{X: CC.Ob}{G: DD ⥤ CC}(P Q: UnderOb X G): Sort _ where
   f: P.B ⟶ Q.B
   comm: G.onHom f ≪ P.h = Q.h
 
 attribute [simp] UnderHom.comm
 
-def underCat(X: CC.Ob)(G: Fun DD CC): Cat := {
+def underCat(X: CC.Ob)(G: DD ⥤ CC): Cat := {
   Ob := UnderOb X G
   Hom := UnderHom
   id P := ⟨𝟙 P.B, by simp⟩
@@ -38,18 +38,18 @@ def underCat(X: CC.Ob)(G: Fun DD CC): Cat := {
 
 
 @[ext]
-structure OverOb(G: Fun DD CC)(X: CC.Ob): Sort _ where
+structure OverOb(G: DD ⥤ CC)(X: CC.Ob): Sort _ where
   B: DD.Ob
   h: G B ⟶ X
 
 @[ext]
-structure OverHom{G: Fun DD CC}{X: CC.Ob}(P Q: OverOb G X): Sort _ where
+structure OverHom{G: DD ⥤ CC}{X: CC.Ob}(P Q: OverOb G X): Sort _ where
   f: P.B ⟶ Q.B
   comm: Q.h ≪ G.onHom f = P.h
 
 attribute [simp] OverHom.comm
 
-def overCat(G: Fun DD CC)(X: CC.Ob): Cat := {
+def overCat(G: DD ⥤ CC)(X: CC.Ob): Cat := {
   Ob := OverOb G X
   Hom := OverHom
   id P := ⟨𝟙 P.B, by simp⟩
@@ -65,42 +65,42 @@ def overCat(G: Fun DD CC)(X: CC.Ob): Cat := {
     reducible transparency: a lemma stated over `UnderOb` rather than
     `(underCat X G).Ob` is silently never tried. -/
 
-@[simp] theorem underCatOb{X: CC.Ob}{G: Fun DD CC}: UnderOb X G = (underCat X G).Ob := rfl
-@[simp] theorem underCatHom{X: CC.Ob}{G: Fun DD CC}: UnderHom = (underCat X G).Hom := rfl
+@[simp] theorem underCatOb{X: CC.Ob}{G: DD ⥤ CC}: UnderOb X G = (underCat X G).Ob := rfl
+@[simp] theorem underCatHom{X: CC.Ob}{G: DD ⥤ CC}: UnderHom = (underCat X G).Hom := rfl
 
-@[simp] theorem underCat_id_f{X: CC.Ob}{G: Fun DD CC}(P: (underCat X G).Ob):
+@[simp] theorem underCat_id_f{X: CC.Ob}{G: DD ⥤ CC}(P: (underCat X G).Ob):
   (𝟙 P).f = 𝟙 P.B
 := rfl
 
-@[simp] theorem underCat_compose_f{X: CC.Ob}{G: Fun DD CC}{P Q R: (underCat X G).Ob}
+@[simp] theorem underCat_compose_f{X: CC.Ob}{G: DD ⥤ CC}{P Q R: (underCat X G).Ob}
   (g: Q ⟶ R)(f: P ⟶ Q):
   ((underCat X G).compose g f).f = g.f ≪ f.f
 := rfl
 
-@[simp] theorem overCatOb{G: Fun DD CC}{X: CC.Ob}: OverOb G X = (overCat G X).Ob := rfl
-@[simp] theorem overCatHom{G: Fun DD CC}{X: CC.Ob}: OverHom = (overCat G X).Hom := rfl
+@[simp] theorem overCatOb{G: DD ⥤ CC}{X: CC.Ob}: OverOb G X = (overCat G X).Ob := rfl
+@[simp] theorem overCatHom{G: DD ⥤ CC}{X: CC.Ob}: OverHom = (overCat G X).Hom := rfl
 
-@[simp] theorem overCat_id_f{G: Fun DD CC}{X: CC.Ob}(P: (overCat G X).Ob):
+@[simp] theorem overCat_id_f{G: DD ⥤ CC}{X: CC.Ob}(P: (overCat G X).Ob):
   (𝟙 P).f = 𝟙 P.B
 := rfl
 
-@[simp] theorem overCat_compose_f{G: Fun DD CC}{X: CC.Ob}{P Q R: (overCat G X).Ob}
+@[simp] theorem overCat_compose_f{G: DD ⥤ CC}{X: CC.Ob}{P Q R: (overCat G X).Ob}
   (g: Q ⟶ R)(f: P ⟶ Q):
   ((overCat G X).compose g f).f = g.f ≪ f.f
 := rfl
 
 
-abbrev UniversalMorphism(X: CC.Ob)(G: Fun DD CC) :=
+abbrev UniversalMorphism(X: CC.Ob)(G: DD ⥤ CC) :=
   (underCat X G).InitialOb
 
-abbrev CoUniversalMorphism(G: Fun DD CC)(X: CC.Ob) :=
+abbrev CoUniversalMorphism(G: DD ⥤ CC)(X: CC.Ob) :=
   (overCat G X).TerminalOb
 
-abbrev Lim'{JJ: Cat}(F: Fun JJ CC) :=
+abbrev Lim'{JJ: Cat}(F: JJ ⥤ CC) :=
   CoUniversalMorphism (deltaFun JJ CC) F
 
 
-def isoFun_coneCat_overCat{JJ: Cat}(F: Fun JJ CC):
+def isoFun_coneCat_overCat{JJ: Cat}(F: JJ ⥤ CC):
   IsoFun (coneCat F) (overCat (deltaFun JJ CC) F)
 := {
   F := {

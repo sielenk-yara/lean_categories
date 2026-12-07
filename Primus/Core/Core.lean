@@ -38,7 +38,7 @@ namespace Cat.core
 end Cat.core
 
 
-def Fun.core{CC DD: Cat}(F: Fun CC DD): Fun CC.core DD.core := {
+def Fun.core{CC DD: Cat}(F: CC ⥤  DD): CC.core ⥤ DD.core := {
   onOb := F
   onHom := F.onIso
   preserves_id := Cat.core.hom_ext F.preserves_id
@@ -46,7 +46,7 @@ def Fun.core{CC DD: Cat}(F: Fun CC DD): Fun CC.core DD.core := {
 }
 
 
-def Cat.core_inclusion CC: Fun CC.core CC := {
+def Cat.core_inclusion CC: CC.core ⥤ CC := {
   onOb A := A
   onHom i := i.f
   preserves_id := (Cat.core.id_f _).symm
@@ -60,7 +60,7 @@ theorem Cat.core_inclusion.faithful(CC: Cat):
   apply Cat.Iso.ext H
 
 
-def Cat.core_functor: Fun categoryCat categoryCat := {
+def Cat.core_functor: categoryCat ⥤ categoryCat := {
   onOb := Cat.core
   onHom := Fun.core
   preserves_id := by
@@ -71,7 +71,7 @@ def Cat.core_functor: Fun categoryCat categoryCat := {
     rfl
 }
 
-theorem Fun.core_inclusion_naturality{CC DD: Cat}(F: Fun CC DD):
+theorem Fun.core_inclusion_naturality{CC DD: Cat}(F: CC ⥤ DD):
   DD.core_inclusion.compose F.core = F.compose CC.core_inclusion
 := by
   ext A B i <;> rfl

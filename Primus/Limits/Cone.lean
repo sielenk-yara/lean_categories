@@ -2,7 +2,7 @@ import Primus.Core.Category
 import Primus.Core.Functor
 
 
-variable {JJ CC: Cat}(F: Fun JJ CC)
+variable {JJ CC: Cat}(F: JJ ⥤ CC)
 
 abbrev IsCone{N}(π: ∀J, N ⟶ F J): Prop :=
   ∀{J₁ J₂}(f: J₁ ⟶ J₂), F.onHom f ≪ π J₁ = π J₂
@@ -17,7 +17,7 @@ attribute [simp] ConeOb.comm
 
 
 @[ext]
-structure ConeHom{F: Fun JJ CC}(X Y: ConeOb F): Sort _ where
+structure ConeHom{F: JJ ⥤ CC}(X Y: ConeOb F): Sort _ where
   h: X.N ⟶ Y.N
   fac: ∀J, Y.π J ≪ h = X.π J
 
@@ -43,5 +43,5 @@ def coneCat: Cat := {
     simp only [Cat.assoc]
 }
 
-@[simp] theorem coneCatOb {F: Fun JJ CC}: ConeOb F = (coneCat F).Ob  := rfl
-@[simp] theorem coneCatHom{F: Fun JJ CC}: ConeHom  = (coneCat F).Hom := rfl
+@[simp] theorem coneCatOb {F: JJ ⥤ CC}: ConeOb F = (coneCat F).Ob  := rfl
+@[simp] theorem coneCatHom{F: JJ ⥤ CC}: ConeHom  = (coneCat F).Hom := rfl

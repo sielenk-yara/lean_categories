@@ -13,14 +13,16 @@ structure Fun(CC DD: Cat): Sort _ where
   preserves_compose{A B C: CC.Ob}{g: B ⟶ C}{f: A ⟶ B}:
          onHom (g ≪ f) = onHom g ≪ onHom f
 
+infixr:26 " ⥤ " => Fun
+
 attribute [simp] Fun.preserves_id
 attribute [simp] Fun.preserves_compose
 
-instance {CC DD: Cat}: CoeFun (Fun CC DD) (λ _ => CC.Ob → DD.Ob) where
+instance {CC DD: Cat}: CoeFun (CC ⥤ DD) (λ _ => CC.Ob → DD.Ob) where
   coe F := F.onOb
 
 @[ext]
-theorem Fun.ext{CC DD: Cat}{F G: Fun CC DD}
+theorem Fun.ext{CC DD: Cat}{F G: CC ⥤ DD}
     (h_ob : ∀ A, F A = G A)
     (h_hom : ∀{A B}(f : A ⟶ B), F.onHom f ≍ G.onHom f):
     F = G
@@ -33,7 +35,7 @@ theorem Fun.ext{CC DD: Cat}{F G: Fun CC DD}
   funext A B f
   apply eq_of_heq (h_hom f)
 
-def Fun.onIso{CC DD: Cat}(F: Fun CC DD){A B: CC.Ob}:
+def Fun.onIso{CC DD: Cat}(F: CC ⥤ DD){A B: CC.Ob}:
   CC.Iso A B → DD.Iso (F.onOb A) (F.onOb B)
 := by
   intro ⟨f, g, H1, H2⟩
@@ -48,13 +50,13 @@ def Fun.onIso{CC DD: Cat}(F: Fun CC DD){A B: CC.Ob}:
     simp only [F.preserves_id]
 
 
-def fun_eq_as_iso{CC DD: Cat}{F G: Fun CC DD}(H: F = G)(A: CC.Ob):
+def fun_eq_as_iso{CC DD: Cat}{F G: CC ⥤ DD}(H: F = G)(A: CC.Ob):
   DD.Iso (F A) (G A)
 :=
   match H with
   | rfl => id_as_iso _
 
-theorem Fun.congr_hom{CC DD: Cat}{F G: Fun CC DD}(H: F = G)
+theorem Fun.congr_hom{CC DD: Cat}{F G: CC ⥤ DD}(H: F = G)
   {X Y: CC.Ob}(f: X ⟶ Y):
   F.onHom f = (fun_eq_as_iso H Y).g ≪ G.onHom f ≪ (fun_eq_as_iso H X).f
 := by
@@ -64,7 +66,7 @@ theorem Fun.congr_hom{CC DD: Cat}{F G: Fun CC DD}(H: F = G)
 
 section FunctorProperties
   variable {CC DD: Cat}
-  variable (F: Fun CC DD)
+  variable (F: CC ⥤ DD)
 
   def Fun.IsFaithful: Prop :=
     ∀{A B: CC.Ob}, Function.Injective (@F.onHom A B)
@@ -89,7 +91,7 @@ section FunctorProperties
 end FunctorProperties
 
 structure Equivalent(CC DD: Cat) where
-  E: Fun CC DD
+  E: CC ⥤ DD
   equivalence: E.IsEquivalence
 
 
@@ -100,14 +102,14 @@ def Fun.id.{m, n}(AA: Cat.{m, n}): Fun.{m, n, m, n} AA AA := {
   preserves_compose := by simp only [implies_true]
 }
 
-def Fun.compose{AA BB CC: Cat}(G: Fun BB CC)(F: Fun AA BB): Fun AA CC := {
+def Fun.compose{AA BB CC: Cat}(G: BB ⥤ CC)(F: AA ⥤ BB): AA ⥤ CC := {
   onOb A := G (F A),
   onHom f := G.onHom (F.onHom f),
   preserves_id := by simp only [preserves_id, implies_true],
   preserves_compose := by simp only [preserves_compose, implies_true]
 }
 
-theorem Fun.left_id{CC DD: Cat}(F: Fun CC DD):
+theorem Fun.left_id{CC DD: Cat}(F: CC ⥤ DD):
   compose (id DD) F = F
 := by
   apply Fun.ext
@@ -117,7 +119,7 @@ theorem Fun.left_id{CC DD: Cat}(F: Fun CC DD):
   apply heq_of_eq
   rfl
 
-theorem Fun.right_id{CC DD: Cat}(F: Fun CC DD):
+theorem Fun.right_id{CC DD: Cat}(F: CC ⥤ DD):
   compose F (id CC) = F
 := by
   apply Fun.ext
@@ -127,7 +129,7 @@ theorem Fun.right_id{CC DD: Cat}(F: Fun CC DD):
   apply heq_of_eq
   rfl
 
-theorem Fun.assoc{AA BB CC DD: Cat}(H: Fun CC DD)(G: Fun BB CC)(F: Fun AA BB):
+theorem Fun.assoc{AA BB CC DD: Cat}(H: CC ⥤ DD)(G: BB ⥤ CC)(F: AA ⥤ BB):
          compose H (compose G F) = compose (compose H G) F
 := by
   apply Fun.ext
@@ -184,7 +186,7 @@ def categoryCat.initial: categoryCat.InitialOb := {
 }
 
 
-theorem faithful_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
+theorem faithful_comp{AA BB CC}(G: BB ⥤ CC)(F: AA ⥤ BB):
   F.IsFaithful → G.IsFaithful → (categoryCat.compose G F).IsFaithful
 := by
   intro H1 H2 A B f1 f2 H3
@@ -192,7 +194,7 @@ theorem faithful_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
   apply H2
   apply H3
 
-def full_comp{AA BB CC}(G: Fun BB CC)(F: Fun AA BB):
+def full_comp{AA BB CC}(G: BB ⥤ CC)(F: AA ⥤ BB):
   F.IsFull → G.IsFull → (categoryCat.compose G F).IsFull
 := by
   intro ⟨pre₁, H₁⟩ ⟨pre₂, H₂⟩

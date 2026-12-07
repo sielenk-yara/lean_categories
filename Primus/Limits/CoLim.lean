@@ -1,7 +1,7 @@
 import Primus.Core.Category
 import Primus.Limits.CoCone
 
-variable {JJ CC: Cat}(F: Fun JJ CC)
+variable {JJ CC: Cat}(F: JJ ⥤ CC)
 
 abbrev IsCoLim(L: (coConeCat F).Ob) := IsInitial L
 abbrev CoLim := (coConeCat F).InitialOb
@@ -20,7 +20,7 @@ def CoLim.mk N π (H1: IsCoCone F (N:=N) π):
     }
   }
 
-variable {F: Fun JJ CC}(L: CoLim F)
+variable {F: JJ ⥤ CC}(L: CoLim F)
 
 @[ext]
 theorem CoLim.hom_ext{X}{h₁ h₂: L.I.N ⟶ X}:

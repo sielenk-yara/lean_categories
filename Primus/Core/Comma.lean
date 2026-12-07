@@ -3,8 +3,8 @@ import Primus.Core.Functor
 
 
 variable {AA BB CC: Cat}
-variable (S: Fun AA CC)
-variable (T: Fun BB CC)
+variable (S: AA ⥤ CC)
+variable (T: BB ⥤ CC)
 
 structure CommaOb: Sort _ where
   A: AA.Ob

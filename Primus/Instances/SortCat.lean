@@ -212,7 +212,7 @@ by
     · apply congrArg (· x) (g.fac PullbackOb.A₁)
     · apply congrArg (· x) (g.fac PullbackOb.A₂)
 
-def sortCat.lim{JJ: Cat}(F: Fun JJ sortCat): Lim F :=
+def sortCat.lim{JJ: Cat}(F: JJ ⥤ sortCat): Lim F :=
   {
     T := {
       N := { X // ∀{J₁ J₂} f, F.onHom f (X J₁) = X J₂ }

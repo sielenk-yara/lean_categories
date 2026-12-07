@@ -2,25 +2,25 @@ import Primus.Core.Category
 import Primus.Core.Functor
 
 @[ext]
-structure NaturalTransformation{CC DD: Cat}(F G: Fun CC DD): Sort _ where
+structure NaturalTransformation{CC DD: Cat}(F G: CC ⥤ DD): Sort _ where
   η: (A: CC.Ob) → (F A ⟶ G A)
   naturality{A B}(f: A ⟶ B): η B ≪ F.onHom f = G.onHom f ≪ η A
 
-instance {CC DD: Cat} {F G: Fun CC DD} :
+instance {CC DD: Cat} {F G: CC ⥤ DD} :
     CoeFun (NaturalTransformation F G) (λ _ => ∀ A : CC.Ob, F A ⟶ G A) where
   coe α := α.η
 
 
 @[ext]
-structure NaturalIso{CC DD: Cat}(F G: Fun CC DD): Sort _ where
+structure NaturalIso{CC DD: Cat}(F G: CC ⥤ DD): Sort _ where
   η: (A: CC.Ob) → F A ≅ G A
   naturality{A B}(f: A ⟶ B): (η B).f ≪ F.onHom f = G.onHom f ≪ (η A).f
 
-instance {CC DD: Cat}{F G: Fun CC DD} :
+instance {CC DD: Cat}{F G: CC ⥤ DD} :
     CoeFun (NaturalIso F G) (λ _ => ∀ A : CC.Ob, F A ≅ G A) where
   coe α := α.η
 
-def NaturalIso.inverse{CC DD: Cat}{F G: Fun CC DD}:
+def NaturalIso.inverse{CC DD: Cat}{F G: CC ⥤ DD}:
   NaturalIso F G → NaturalIso G F
 := by
   intro nt
@@ -38,13 +38,13 @@ def NaturalIso.inverse{CC DD: Cat}{F G: Fun CC DD}:
   rw [DD.assoc, H3, DD.assoc]
 
 
-def NaturalIso.toNaturalTransformation{CC DD: Cat}{F G: Fun CC DD}:
+def NaturalIso.toNaturalTransformation{CC DD: Cat}{F G: CC ⥤ DD}:
   NaturalIso F G → NaturalTransformation F G
 :=
   λ nt => ⟨λ A => (nt.η A).f, nt.naturality⟩
 
 
-def NaturalTransformation.id{CC DD: Cat}(F: Fun CC DD):
+def NaturalTransformation.id{CC DD: Cat}(F: CC ⥤ DD):
   NaturalTransformation F F
 := {
   η A := 𝟙 (F A),
@@ -52,7 +52,7 @@ def NaturalTransformation.id{CC DD: Cat}(F: Fun CC DD):
     rw [DD.left_id, DD.right_id]
 }
 
-def NaturalTransformation.compose{CC DD: Cat}{F G H: Fun CC DD}:
+def NaturalTransformation.compose{CC DD: Cat}{F G H: CC ⥤ DD}:
   NaturalTransformation G H → NaturalTransformation F G → NaturalTransformation F H
 :=
   λ ntG ntF => {
@@ -62,7 +62,7 @@ def NaturalTransformation.compose{CC DD: Cat}{F G H: Fun CC DD}:
   }
 
 def functorCat(CC DD: Cat): Cat := {
-  Ob := Fun CC DD,
+  Ob := CC ⥤ DD,
   Hom := NaturalTransformation,
   id := NaturalTransformation.id,
   compose := NaturalTransformation.compose,
@@ -75,7 +75,7 @@ def functorCat(CC DD: Cat): Cat := {
 }
 
 
-def NaturalIso.toIso{CC DD: Cat}{F G: Fun CC DD}(n: NaturalIso F G): (functorCat CC DD).Iso F G := {
+def NaturalIso.toIso{CC DD: Cat}{F G: CC ⥤ DD}(n: NaturalIso F G): (functorCat CC DD).Iso F G := {
   f := ⟨λ A => (n.η A).f, n.naturality⟩
   isIso := {
     inverse := ⟨λ A => (n.η A).g, n.inverse.naturality⟩
@@ -84,7 +84,7 @@ def NaturalIso.toIso{CC DD: Cat}{F G: Fun CC DD}(n: NaturalIso F G): (functorCat
   }
 }
 
-def NaturalIso.ofIso{CC DD: Cat}{F G: Fun CC DD}(i: (functorCat CC DD).Iso F G): NaturalIso F G := {
+def NaturalIso.ofIso{CC DD: Cat}{F G: CC ⥤ DD}(i: (functorCat CC DD).Iso F G): NaturalIso F G := {
   η A := ⟨i.f.η A, i.g.η A
     , by
       show (i.g ≪ i.f).η A = _
@@ -99,7 +99,7 @@ def NaturalIso.ofIso{CC DD: Cat}{F G: Fun CC DD}(i: (functorCat CC DD).Iso F G):
 }
 
 
-theorem NaturalIso.toIso_ofIso{CC DD: Cat}{F G: Fun CC DD}(i: (functorCat CC DD).Iso F G):
+theorem NaturalIso.toIso_ofIso{CC DD: Cat}{F G: CC ⥤ DD}(i: (functorCat CC DD).Iso F G):
   (ofIso i).toIso = i
 := by
   ext
@@ -107,7 +107,7 @@ theorem NaturalIso.toIso_ofIso{CC DD: Cat}{F G: Fun CC DD}(i: (functorCat CC DD)
   funext A
   rfl
 
-theorem NaturalIso.ofIso_toIso{CC DD: Cat}{F G: Fun CC DD}(n: NaturalIso F G):
+theorem NaturalIso.ofIso_toIso{CC DD: Cat}{F G: CC ⥤ DD}(n: NaturalIso F G):
   ofIso n.toIso = n
 := by
   apply NaturalIso.ext
@@ -115,7 +115,7 @@ theorem NaturalIso.ofIso_toIso{CC DD: Cat}{F G: Fun CC DD}(n: NaturalIso F G):
   rfl
 
 
-def NaturalIso.trans{CC DD: Cat}{F G H: Fun CC DD}:
+def NaturalIso.trans{CC DD: Cat}{F G H: CC ⥤ DD}:
   NaturalIso F G → NaturalIso G H → NaturalIso F H
 :=
   λ n m => NaturalIso.ofIso (n.toIso.trans m.toIso)

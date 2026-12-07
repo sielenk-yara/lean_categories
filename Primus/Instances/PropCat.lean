@@ -43,7 +43,7 @@ theorem propCat.is_epi{A B: propCat.Ob}(f: A ⟶ B): IsEpi f :=
 theorem propCat.is_thin: propCat.IsThin :=
   λ _ _ _ _ ↦ rfl
 
-def propCat.lim{JJ: Cat}(F: Fun JJ propCat): Lim F := {
+def propCat.lim{JJ: Cat}(F: JJ ⥤ propCat): Lim F := {
   T := {
     N := ∀J, F J
     π J H := H J
@@ -58,7 +58,7 @@ def propCat.lim{JJ: Cat}(F: Fun JJ propCat): Lim F := {
   }
 }
 
-def propCat.coLim{JJ: Cat}(F: Fun JJ propCat): CoLim F := {
+def propCat.coLim{JJ: Cat}(F: JJ ⥤ propCat): CoLim F := {
   I := {
     N := ∃J, F J
     π J H := ⟨J, H⟩

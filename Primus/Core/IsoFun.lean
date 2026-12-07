@@ -6,8 +6,8 @@ import Primus.Core.Opposite
 
 
 structure IsoFun(CC DD: Cat): Sort _ where
-  F : Fun CC DD
-  G : Fun DD CC
+  F : CC ⥤ DD
+  G : DD ⥤ CC
   GF_is_id : G.compose F = Fun.id CC
   FG_is_id : F.compose G = Fun.id DD
 
@@ -33,7 +33,7 @@ instance: Trans IsoFun IsoFun IsoFun where trans := IsoFun.trans
 
 
 attribute [coe] IsoFun.F
-instance{CC DD}: Coe (IsoFun CC DD) (Fun CC DD) where
+instance{CC DD}: Coe (IsoFun CC DD) (CC ⥤ DD) where
   coe I := I.F
 
 @[ext]
@@ -49,7 +49,7 @@ theorem IsoFun.ext{CC DD: Cat}{I₁ I₂: IsoFun CC DD}:
   . rw [←Fun.left_id G₁, ←HFG₂, ←H1, ←Fun.assoc, HGF₁, Fun.right_id]
 
 @[simp]
-theorem Fun.onIso_f{CC DD: Cat}(F: Fun CC DD){A B: CC.Ob}(i: CC.Iso A B):
+theorem Fun.onIso_f{CC DD: Cat}(F: CC ⥤ DD){A B: CC.Ob}(i: CC.Iso A B):
   (F.onIso i).f = F.onHom i.f
 := by
   cases i

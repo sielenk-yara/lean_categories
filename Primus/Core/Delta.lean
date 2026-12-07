@@ -3,14 +3,14 @@ import Primus.Core.Functor
 import Primus.Core.NatTrans
 
 
-def delta JJ {CC}(C: CC.Ob): Fun JJ CC := {
+def delta JJ {CC}(C: CC.Ob): JJ ⥤ CC := {
   onOb _ := C,
   onHom _ := 𝟙 C,
   preserves_id := Eq.refl (𝟙 C),
   preserves_compose := Eq.symm (CC.left_id _)
 }
 
-def deltaFun JJ CC: Fun CC (functorCat JJ CC) := {
+def deltaFun JJ CC: CC ⥤ (functorCat JJ CC) := {
   onOb := delta JJ,
   onHom f := {
     η _ := f,
