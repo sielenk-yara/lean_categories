@@ -9,7 +9,7 @@ structure Cat.{m, n} : Type (max m n) where
          compose h (compose g f) = compose (compose h g) f
 
 infixr:10 " ⟶ " => Cat.Hom _
-notation "𝟙" => Cat.id _ _
+notation "𝟙" => Cat.id _
 infixl:80 " ≪ " => Cat.compose _
 
 open Lean PrettyPrinter in
@@ -21,7 +21,7 @@ def unexpandHom: Unexpander
 open Lean PrettyPrinter in
 @[app_unexpander Cat.id]
 def unexpandId: Unexpander
-  | `($_ $_ $_) => `(𝟙)
+  | `($_ $_ $A) => `(𝟙 $A)
   | _ => throw ()
 
 open Lean PrettyPrinter in
@@ -38,7 +38,7 @@ instance{CC: Cat}: Trans CC.Hom CC.Hom CC.Hom where
 
 
 @[reducible] def Isomorphic{CC: Cat}(A B: CC.Ob): Prop :=
-  ∃(f: A ⟶ B)(g: B ⟶ A), g ≪ f = 𝟙 ∧ f ≪ g = 𝟙
+  ∃(f: A ⟶ B)(g: B ⟶ A), g ≪ f = 𝟙 A ∧ f ≪ g = 𝟙 B
 
 @[reducible] def Cat.IsSkeletal(CC: Cat): Prop :=
   ∀(A B: CC.Ob), Isomorphic A B → A = B
@@ -60,11 +60,11 @@ section MorphismProperties
 
   structure IsSplitMono: Sort _ where
     retraction: B ⟶ A
-    retraction_f: retraction ≪ f = 𝟙
+    retraction_f: retraction ≪ f = 𝟙 A
 
   structure IsSplitEpi: Sort _ where
     sect: B ⟶ A
-    f_sect: f ≪ sect = 𝟙
+    f_sect: f ≪ sect = 𝟙 B
 
 
   theorem split_mono_to_mono: IsSplitMono f → IsMono f

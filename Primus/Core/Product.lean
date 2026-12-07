@@ -4,7 +4,7 @@ import Primus.Core.Category
 def prodCat(CC DD: Cat): Cat := {
   Ob := CC.Ob × DD.Ob,
   Hom X Y := (X.1 ⟶ Y.1) × (X.2 ⟶ Y.2),
-  id X := (𝟙, 𝟙),
+  id X := (𝟙 X.1, 𝟙 X.2),
   compose g f:= (g.1 ≪ f.1, g.2 ≪ f.2),
   left_id f := by
     simp only [Cat.left_id]

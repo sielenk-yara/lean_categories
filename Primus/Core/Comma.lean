@@ -19,7 +19,7 @@ structure CommaHom(X Y: CommaOb S T): Sort _ where
 def commaCat: Cat := {
   Ob := CommaOb S T,
   Hom := CommaHom S T,
-  id X := ⟨𝟙, 𝟙, by simp⟩
+  id X := ⟨𝟙 X.A, 𝟙 X.B, by simp⟩
   compose g f := ⟨g.f ≪ f.f, g.g ≪ f.g, by
     simp only [Fun.preserves_compose, Cat.assoc]
     rw [g.comm, ← CC.assoc, ← CC.assoc, f.comm]

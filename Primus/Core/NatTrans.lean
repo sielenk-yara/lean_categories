@@ -47,7 +47,7 @@ def NaturalIso.toNaturalTransformation{CC DD: Cat}{F G: Fun CC DD}:
 def NaturalTransformation.id{CC DD: Cat}(F: Fun CC DD):
   NaturalTransformation F F
 := {
-  η A := 𝟙,
+  η A := 𝟙 (F A),
   naturality f := by
     rw [DD.left_id, DD.right_id]
 }

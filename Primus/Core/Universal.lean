@@ -28,7 +28,7 @@ attribute [simp] UnderHom.comm
 def underCat(X: CC.Ob)(G: Fun DD CC): Cat := {
   Ob := UnderOb X G
   Hom := UnderHom
-  id P := ⟨𝟙, by simp⟩
+  id P := ⟨𝟙 P.B, by simp⟩
   compose g f := ⟨g.f ≪ f.f, by
     rw [Fun.preserves_compose, ←CC.assoc, f.comm, g.comm]⟩
   left_id f := by ext; simp
@@ -52,7 +52,7 @@ attribute [simp] OverHom.comm
 def overCat(G: Fun DD CC)(X: CC.Ob): Cat := {
   Ob := OverOb G X
   Hom := OverHom
-  id P := ⟨𝟙, by simp⟩
+  id P := ⟨𝟙 P.B, by simp⟩
   compose g f := ⟨g.f ≪ f.f, by
     rw [Fun.preserves_compose, CC.assoc, g.comm, f.comm]⟩
   left_id f := by ext; simp
@@ -69,7 +69,7 @@ def overCat(G: Fun DD CC)(X: CC.Ob): Cat := {
 @[simp] theorem underCatHom{X: CC.Ob}{G: Fun DD CC}: UnderHom = (underCat X G).Hom := rfl
 
 @[simp] theorem underCat_id_f{X: CC.Ob}{G: Fun DD CC}(P: (underCat X G).Ob):
-  ((underCat X G).id P).f = 𝟙
+  (𝟙 P).f = 𝟙 P.B
 := rfl
 
 @[simp] theorem underCat_compose_f{X: CC.Ob}{G: Fun DD CC}{P Q R: (underCat X G).Ob}
@@ -81,7 +81,7 @@ def overCat(G: Fun DD CC)(X: CC.Ob): Cat := {
 @[simp] theorem overCatHom{G: Fun DD CC}{X: CC.Ob}: OverHom = (overCat G X).Hom := rfl
 
 @[simp] theorem overCat_id_f{G: Fun DD CC}{X: CC.Ob}(P: (overCat G X).Ob):
-  ((overCat G X).id P).f = 𝟙
+  (𝟙 P).f = 𝟙 P.B
 := rfl
 
 @[simp] theorem overCat_compose_f{G: Fun DD CC}{X: CC.Ob}{P Q R: (overCat G X).Ob}
@@ -138,7 +138,7 @@ def isoFun_coneCat_overCat{JJ: Cat}(F: Fun JJ CC):
       let g₁: A.B ⟶ _ := F.onHom f ≪ A.h.η J₁
       let g₂: A.B ⟶ _ := A.h.η J₂
       have H1 := A.h.naturality f
-      change g₂ ≪ 𝟙 = g₁ at H1
+      change g₂ ≪ 𝟙 A.B = g₁ at H1
       show g₁ = g₂
       rw [←H1, CC.right_id]
 

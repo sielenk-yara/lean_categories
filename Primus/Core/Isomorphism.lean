@@ -3,8 +3,8 @@ import Primus.Core.Category
 
 structure IsIso{CC: Cat}{A B: CC.Ob}(f: A ⟶ B): Sort _ where
   inverse: B ⟶ A
-  inverse_f : inverse ≪ f = 𝟙
-  f_inverse : f ≪ inverse = 𝟙
+  inverse_f : inverse ≪ f = 𝟙 A
+  f_inverse : f ≪ inverse = 𝟙 B
 
 instance{CC: Cat}{A B: CC.Ob}(f: A ⟶ B): Subsingleton (IsIso f) where
   allEq H₁ H₂ := by
@@ -73,7 +73,7 @@ theorem Cat.Iso.is_epi{CC: Cat}{A B: CC.Ob}(i: A ≅ B):
 
 
 def id_as_iso{CC: Cat}(A: CC.Ob): A ≅ A :=
-  ⟨𝟙, ⟨𝟙, CC.left_id _, CC.left_id _⟩⟩
+  ⟨𝟙 A, ⟨𝟙 A, CC.left_id _, CC.left_id _⟩⟩
 
 def eq_as_iso{CC: Cat}{A B: CC.Ob}(H: A = B): A ≅ B :=
   match H with
@@ -81,7 +81,7 @@ def eq_as_iso{CC: Cat}{A B: CC.Ob}(H: A = B): A ≅ B :=
 
 
 def Cat.Iso.of_split_mono{CC: Cat}{A B: CC.Ob}(f: A ⟶ B)(g: B ⟶ A):
-  g ≪ f = 𝟙 → IsEpi f → CC.Iso A B
+  g ≪ f = 𝟙 A → IsEpi f → CC.Iso A B
 := by
   intro H1 H2
   refine ⟨f, g, H1, H2 ?_⟩
@@ -89,15 +89,15 @@ def Cat.Iso.of_split_mono{CC: Cat}{A B: CC.Ob}(f: A ⟶ B)(g: B ⟶ A):
   simp only [Cat.right_id, Cat.left_id]
 
 def Cat.Iso.of_split_epi{CC: Cat}{A B: CC.Ob}(f: A ⟶ B)(g: B ⟶ A):
-  f ≪ g = 𝟙 → IsMono f → CC.Iso A B
+  f ≪ g = 𝟙 B → IsMono f → CC.Iso A B
 := by
   intro H1 H2
   refine ⟨f, g, H2 ?_, H1⟩
   rw [Cat.assoc, H1]
   simp only [Cat.right_id, Cat.left_id]
 
-def id_is_iso{CC: Cat}(A: CC.Ob): IsIso (A:=A) 𝟙 :=
-  ⟨𝟙, Cat.left_id _ _, Cat.left_id _ _⟩
+def id_is_iso{CC: Cat}(A: CC.Ob): IsIso (A:=A) (𝟙 A) :=
+  ⟨𝟙 A, Cat.left_id _ _, Cat.left_id _ _⟩
 
 
 abbrev Cat.Iso.refl{CC: Cat} := @id_as_iso CC

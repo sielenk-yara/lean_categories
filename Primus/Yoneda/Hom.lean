@@ -20,7 +20,7 @@ def homFun.{m, n}{CC: Cat.{m, n}}(X: CC.Ob): Fun (op CC) sortCat.{n} := {
 def yonedaDown{CC: Cat}(F: Fun (op CC) sortCat)(X: CC.Ob):
   sortCat.Hom (NaturalTransformation (homFun X) F) (F X)
 :=
-  λ nt => nt X 𝟙
+  λ nt => nt X (𝟙 X)
 
 def yonedaUp{CC: Cat}(F: Fun (op CC) sortCat)(X: CC.Ob):
   sortCat.Hom (F X) (NaturalTransformation (homFun X) F)
@@ -42,7 +42,7 @@ def yoneda{CC: Cat}(F: Fun (op CC) sortCat)(X: CC.Ob):
   case down =>
     funext ⟨η, H⟩; simp [homFun] at η H
     ext A f
-    show (λ x => F.onHom f (η X x)) 𝟙 = η A f
+    show (λ x => F.onHom f (η X x)) (𝟙 X) = η A f
     rw [←H f]
     simp only
     rw [CC.left_id f]
@@ -79,21 +79,21 @@ theorem yonedaEmbedding.is_faithful(CC: Cat):
   let nt₁ := ye.onHom f1
   let nt₂ := ye.onHom f2
   change nt₁ = nt₂ at H1
-  have H2: nt₁.η X 𝟙 = nt₂.η X 𝟙 := by rw [H1]
+  have H2: nt₁.η X (𝟙 X) = nt₂.η X (𝟙 X) := by rw [H1]
   simp only [Cat.yonedaEmbedding, Cat.right_id, ye, nt₁, nt₂] at H2
   assumption
 
 def yonedaEmbedding.is_full(CC: Cat):
   CC.yonedaEmbedding.IsFull
 := by
-  refine Fun.IsFull.mk (·.η _ 𝟙) ?_
+  refine Fun.IsFull.mk (·.η _ (𝟙 _)) ?_
   intros X Y nt
   simp only [Cat.yonedaEmbedding]
   congr
   funext Z f
   let g: (X ⟶ X) → (Z ⟶ Y) := λ h ↦ (nt.η X h) ≪ f
   have H1 : (λ h ↦ nt.η Z (h ≪ f)) = g := nt.naturality f
-  show g 𝟙 = _
+  show g (𝟙 X) = _
   rw [←H1]
   simp only [Cat.left_id]
   eq_refl

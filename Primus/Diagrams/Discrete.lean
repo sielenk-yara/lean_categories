@@ -19,7 +19,7 @@ def discreteFunctor.{n}{X: Sort n}{CC: Cat}(p: X → CC.Ob):
   Fun (discreteCat X) CC
 := {
   onOb := p
-  onHom h := h ▸ 𝟙
+  onHom h := h ▸ 𝟙 _
   preserves_id := rfl
   preserves_compose{_ _ _ g f} := by
     subst g f

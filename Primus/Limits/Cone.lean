@@ -27,7 +27,7 @@ attribute [simp] ConeHom.fac
 def coneCat: Cat := {
   Ob := ConeOb F,
   Hom := ConeHom,
-  id X := ⟨𝟙, by
+  id X := ⟨𝟙 X.N, by
     intro J
     rw [CC.right_id]
   ⟩

@@ -54,8 +54,8 @@ def equalizerFunctor.{m, n}{CC: Cat.{m, n}}{A B: CC.Ob}
     | EqualizerOb.A => A
     | EqualizerOb.B => B,
   onHom f := match f with
-    | EqualizerHom.idA => 𝟙
-    | EqualizerHom.idB => 𝟙
+    | EqualizerHom.idA => 𝟙 A
+    | EqualizerHom.idB => 𝟙 B
     | EqualizerHom.f₁ => f₁
     | EqualizerHom.f₂ => f₂
   preserves_id{X} := by

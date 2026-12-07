@@ -33,7 +33,7 @@ namespace Cat.core
 
   @[simp]
   theorem id_f{CC: Cat}(A: CC.core.Ob):
-    (CC.core.id A).f = 𝟙
+    (𝟙 A).f = 𝟙 _
   := rfl
 end Cat.core
 
