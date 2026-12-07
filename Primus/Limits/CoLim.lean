@@ -6,18 +6,19 @@ variable {JJ CC: Cat}(F: Fun JJ CC)
 abbrev IsCoLim(L: (coConeCat F).Ob) := IsInitial L
 abbrev CoLim := (coConeCat F).InitialOb
 
-def CoLim.mk
-  N π (H1: IsCoCone F (N:=N) π)
-  (u:  ∀{N'} π',    IsCoCone F (N:=N') π'  → (N ⟶ N'))
-  (H2: ∀{N'} π' (H: IsCoCone F (N:=N') π') h, (∀ J, h ≪ π J = π' J) ↔ h = u π' H):
-  CoLim F
-:= {
-  I         := ⟨N, π, H1⟩
-  isInitial := {
-    u X         := ⟨u X.π X.comm, (H2 X.π X.comm _).2 rfl⟩
-    unique{X} g := CoConeHom.ext ((H2 X.π X.comm g.h).1 g.fac)
+def CoLim.mk N π (H1: IsCoCone F (N:=N) π):
+  (∀ N' π', IsCoCone F (N:=N') π' → { u // ∀ h, (∀ J, h ≪ π J = π' J) ↔ h = u}) → CoLim F
+:= by
+  intros H2
+  let H3 (X: (coConeCat F).Ob) := H2 X.N X.π X.comm
+
+  refine {
+    I         := ⟨N, π, H1⟩
+    isInitial := {
+      u X         := ⟨(H3 X).val, ((H3 X).property _).mpr rfl⟩
+      unique{X} g := CoConeHom.ext (((H3 X).property g.h).mp g.fac)
+    }
   }
-}
 
 variable {F: Fun JJ CC}(L: CoLim F)
 

@@ -34,42 +34,32 @@ def natCat.equalizer{A B: natCat.Ob}(f₁ f₂: A ⟶ B): Equalizer f₁ f₂ :=
 
 def natCat.pullback{A₁ A₂ B: natCat.Ob}
   (f₁: A₁ ⟶ B)(f₂: A₂ ⟶ B): Pullback f₁ f₂
-:=
-  {
-    T := {
-      N := Nat.min A₁ A₂
-      π J := match J with
+:= Lim.mk (pullbackFunctor f₁ f₂) (Nat.min A₁ A₂) (
+    match · with
         | PullbackOb.A₁ => Nat.min_le_left A₁ A₂
         | PullbackOb.A₂ => Nat.min_le_right A₁ A₂
-        | PullbackOb.B => Nat.le_trans (Nat.min_le_left A₁ A₂) f₁
-      comm _ := rfl
-    }
-    isTerminal := {
-      u X := {
-        h := Nat.le_min.2 (And.intro (X.π PullbackOb.A₁) (X.π PullbackOb.A₂))
-        fac _ := rfl
-      }
-      unique _ := rfl
-    }
-  }
+        | PullbackOb.B  => Nat.le_trans (Nat.min_le_left A₁ A₂) f₁
+  ) (
+    λ _ => rfl
+  ) (
+    λ _ π' _ => ⟨
+      Nat.le_min.2 (And.intro (π' PullbackOb.A₁) (π' PullbackOb.A₂)),
+      λ _ => ⟨λ _ => rfl, λ _ _ => rfl⟩
+    ⟩
+  )
 
 def natCat.pushout{A B₁ B₂: natCat.Ob}
   (f₁: A ⟶ B₁)(f₂: A ⟶ B₂): Pushout f₁ f₂
-:=
-  {
-    I := {
-      N := Nat.max B₁ B₂
-      π J := match J with
-        | PushoutOb.A => Nat.le_trans f₁ (Nat.le_max_left B₁ B₂)
+:= CoLim.mk (pushoutFunctor f₁ f₂) (Nat.max B₁ B₂) (
+    match · with
+        | PushoutOb.A  => Nat.le_trans f₁ (Nat.le_max_left B₁ B₂)
         | PushoutOb.B₁ => Nat.le_max_left B₁ B₂
         | PushoutOb.B₂ => Nat.le_max_right B₁ B₂
-      comm _ := rfl
-    }
-    isInitial := {
-      u X := {
-        h := Nat.max_le.2 (And.intro (X.π PushoutOb.B₁) (X.π PushoutOb.B₂))
-        fac _ := rfl
-      }
-      unique _ := rfl
-    }
-  }
+  ) (
+    λ _ => rfl
+  ) (
+    λ _ π' _ => ⟨
+      Nat.max_le.2 (And.intro (π' PushoutOb.B₁) (π' PushoutOb.B₂)),
+      λ _ => ⟨λ _ => rfl, λ _ _ => rfl⟩
+    ⟩
+  )

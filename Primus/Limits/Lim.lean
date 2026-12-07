@@ -6,18 +6,19 @@ variable {JJ CC: Cat}(F: Fun JJ CC)
 abbrev IsLim(L: (coneCat F).Ob) := IsTerminal L
 abbrev Lim := (coneCat F).TerminalOb
 
-def Lim.mk
-  N π (H1: IsCone F (N:=N) π)
-  (u:  ∀{N'} π',    IsCone F (N:=N') π'  → (N' ⟶ N))
-  (H2: ∀{N'} π' (H: IsCone F (N:=N') π') h, (∀ J, π J ≪ h = π' J) ↔ h = u π' H):
-  Lim F
-:= {
-  T          := ⟨N, π, H1⟩
-  isTerminal := {
-    u X         := ⟨u X.π X.comm, (H2 X.π X.comm _).2 rfl⟩
-    unique{X} g := ConeHom.ext ((H2 X.π X.comm g.h).1 g.fac)
+def Lim.mk N π (H1: IsCone F (N:=N) π):
+  (∀ N' π', IsCone F (N:=N') π' → { u // ∀ h, (∀ J, π J ≪ h = π' J) ↔ h = u}) → Lim F
+:= by
+  intros H2
+  let H3 (X: (coneCat F).Ob) := H2 X.N X.π X.comm
+
+  refine {
+    T          := ⟨N, π, H1⟩
+    isTerminal := {
+      u X         := ⟨(H3 X).val, ((H3 X).property _).mpr rfl⟩
+      unique{X} g := ConeHom.ext (((H3 X).property g.h).mp g.fac)
+    }
   }
-}
 
 variable {F: Fun JJ CC}(L: Lim F)
 
