@@ -85,49 +85,39 @@ def Equalizer.mk{CC: Cat}{A B: CC.Ob}(f₁ f₂: A ⟶ B)
   (H3: IsMono eq):
   Equalizer f₁ f₂
 := by
-  let H2'(X: (coneCat (equalizerFunctor f₁ f₂)).Ob) :=
-    H2 (X.π EqualizerOb.A)
-       (Eq.trans
-         (X.comm equalizerDiagram.f₁)
-         (Eq.symm (X.comm equalizerDiagram.f₂)))
-
-  refine {
-    T := {
-      N := E
-      π J := match J with
+  refine Lim.mk (equalizerFunctor f₁ f₂) E (
+    match · with
         | EqualizerOb.A => eq
         | EqualizerOb.B => f₁ ≪ eq
-      comm f := match f with
+  ) (
+    match · with
         | EqualizerHom.idA => CC.left_id _
         | EqualizerHom.idB => CC.left_id _
         | EqualizerHom.f₁ => rfl
         | EqualizerHom.f₂ => Eq.symm H1
-    }
-    isTerminal := {
-      u X := by
-        let ⟨h, Hh⟩ := H2' X
+  ) (
+    λ N' π' H4 ↦ ?_
+  )
 
-        refine {
-          h := h,
-          fac J := match J with
-            | EqualizerOb.A => Hh
-            | EqualizerOb.B => by
-                show f₁ ≪ eq ≪ h = _
-                rw [←X.comm equalizerDiagram.f₁, ←Hh]
-                show _ = f₁ ≪ (eq ≪ h)
-                rw [CC.assoc]
-        }
+  have ⟨u, H5⟩ := H2 (π' EqualizerOb.A) ((H4 equalizerDiagram.f₁).trans (H4 equalizerDiagram.f₂).symm)
 
-      unique{X} g := by
-        let ⟨h, Hh⟩ := H2' X
-        apply ConeHom.ext
-        show g.h = h
-        have Hg: eq ≪ g.h = X.π equalizerDiagram.A := g.fac equalizerDiagram.A
-        rw [←Hg] at Hh
-        apply Eq.symm
-        apply H3 Hh
-    }
-  }
+  refine ⟨
+      u,
+      λ h => ⟨
+        λ H   => ?_,
+        λ H J => ?_,
+      ⟩
+    ⟩
+
+  · apply H3
+    rw [H5, ←(H EqualizerOb.A)]
+    rfl
+  · subst H
+    cases J
+    · exact H5
+    · show f₁ ≪ eq ≪ h = _
+      rw [←Cat.assoc, H5]
+      exact H4 equalizerDiagram.f₁
 
 abbrev Equalizer.E{CC: Cat.{m, n}}{A B: CC.Ob}{f₁ f₂: A ⟶ B}
   (e: Equalizer f₁ f₂): CC.Ob
